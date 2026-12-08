@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="QNhRr-C5po1_r1HGUDX1">
+    <mxGraphModel dx="1237" dy="555" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart LR\n  title[\&quot;Missing Session Timeout Attack Flow – EduCampus\&quot;]\n  S1[\&quot;1. Legitimate User: Logs in successfully.\&quot;] --&gt; S2[\&quot;2. EduCampus Server: Creates an authenticated session.\&quot;]\n  S2 --&gt; S3[\&quot;3. Legitimate User: Leaves the application without logging out.\&quot;]\n  S3 --&gt; S4[\&quot;4. EduCampus Server: Session remains active because no idle timeout is configured.\&quot;]\n  S4 --&gt; S5[\&quot;5. Attacker: Obtains access to the unattended browser or session.\&quot;]\n  S5 --&gt; S6[\&quot;6. Unauthorised Access: Attacker accesses the victim&#39;s account using the still-valid session.\&quot;]\n  RC[\&quot;Root Cause: Session idle timeout is disabled or set too high.\&quot;]\n  RC -.-&gt; S4\n  style S1 fill:#e8f0fb,stroke:#1f3a68,stroke-width:2px,color:#1f3a68\n  style S2 fill:#e8f0fb,stroke:#1f3a68,stroke-width:2px,color:#1f3a68\n  style S3 fill:#e8f0fb,stroke:#1f3a68,stroke-width:2px,color:#1f3a68\n  style S4 fill:#e8f0fb,stroke:#1f3a68,stroke-width:2px,color:#1f3a68\n  style S5 fill:#e8f0fb,stroke:#1f3a68,stroke-width:2px,color:#1f3a68\n  style S6 fill:#1f3a68,stroke:#0b1f3f,stroke-width:2px,color:#ffffff\n  style RC fill:#ffffff,stroke:#2563eb,stroke-width:3px,color:#1f3a68&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="G8F1Fh8EcXAtAA3n2r7H-15">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Missing Session Timeout Attack Flow – EduCampus" mermaidId="n:title" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Missing Session Timeout Attack Flow – EduCampus" id="G8F1Fh8EcXAtAA3n2r7H-16">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="12" y="730" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="1. Legitimate User: Logs in successfully." mermaidId="n:S1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="1. Legitimate User: Logs in successfully." id="G8F1Fh8EcXAtAA3n2r7H-17">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="12" y="878" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="2. EduCampus Server: Creates an authenticated session." mermaidId="n:S2" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="2. EduCampus Server: Creates an authenticated session." id="G8F1Fh8EcXAtAA3n2r7H-18">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="204" y="857" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="3. Legitimate User: Leaves the application without logging out." mermaidId="n:S3" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="3. Legitimate User: Leaves the application without logging out." id="G8F1Fh8EcXAtAA3n2r7H-19">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="396" y="857" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="4. EduCampus Server: Session remains active because no idle timeout is configured." mermaidId="n:S4" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="4. EduCampus Server: Session remains active because no idle timeout is configured." id="G8F1Fh8EcXAtAA3n2r7H-20">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="152" x="588" y="930" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="5. Attacker: Gains access to the unattended device while the session remains active." mermaidId="n:S5" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="5. Attacker: Obtains access to the unattended browser or session." id="G8F1Fh8EcXAtAA3n2r7H-21">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8f0fb;strokeColor=#1f3a68;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="152" x="780" y="930" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="6. Unauthorised Access: Attacker accesses the victim&#39;s account using the still-valid session." mermaidId="n:S6" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#1f3a68;strokeColor=#0b1f3f;fontColor=#ffffff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="6. Unauthorised Access: Attacker accesses the victim&#39;s account using the still-valid session." id="G8F1Fh8EcXAtAA3n2r7H-22">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#1f3a68;strokeColor=#0b1f3f;fontColor=#ffffff;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="152" x="972" y="930" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Root Cause: Session idle timeout is disabled or set too high." mermaidId="n:RC" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=3;fillColor=default;strokeColor=#2563eb;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Root Cause: Session idle timeout is disabled or set too high." id="G8F1Fh8EcXAtAA3n2r7H-23">
+          <mxCell parent="G8F1Fh8EcXAtAA3n2r7H-15" style="html=1;whiteSpace=wrap;strokeWidth=3;fillColor=default;strokeColor=#2563eb;fontColor=#1f3a68;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="396" y="1026" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S1-&gt;S2#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.49;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="G8F1Fh8EcXAtAA3n2r7H-24">
+          <mxCell edge="1" parent="G8F1Fh8EcXAtAA3n2r7H-15" source="G8F1Fh8EcXAtAA3n2r7H-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.49;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G8F1Fh8EcXAtAA3n2r7H-18">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S2-&gt;S3#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="G8F1Fh8EcXAtAA3n2r7H-25">
+          <mxCell edge="1" parent="G8F1Fh8EcXAtAA3n2r7H-15" source="G8F1Fh8EcXAtAA3n2r7H-18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G8F1Fh8EcXAtAA3n2r7H-19">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S3-&gt;S4#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.36;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="G8F1Fh8EcXAtAA3n2r7H-26">
+          <mxCell edge="1" parent="G8F1Fh8EcXAtAA3n2r7H-15" source="G8F1Fh8EcXAtAA3n2r7H-19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.36;strokeWidth=2;targetPerimeterSpacing=4;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G8F1Fh8EcXAtAA3n2r7H-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="568" y="921" />
+                <mxPoint x="568" y="984" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S4-&gt;S5#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="G8F1Fh8EcXAtAA3n2r7H-27">
+          <mxCell edge="1" parent="G8F1Fh8EcXAtAA3n2r7H-15" source="G8F1Fh8EcXAtAA3n2r7H-20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G8F1Fh8EcXAtAA3n2r7H-21">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:S5-&gt;S6#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="G8F1Fh8EcXAtAA3n2r7H-28">
+          <mxCell edge="1" parent="G8F1Fh8EcXAtAA3n2r7H-15" source="G8F1Fh8EcXAtAA3n2r7H-21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;targetPerimeterSpacing=4;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G8F1Fh8EcXAtAA3n2r7H-22">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:RC-&gt;S4#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.65;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="G8F1Fh8EcXAtAA3n2r7H-29">
+          <mxCell edge="1" parent="G8F1Fh8EcXAtAA3n2r7H-15" source="G8F1Fh8EcXAtAA3n2r7H-23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.65;strokeWidth=2;targetPerimeterSpacing=4;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="G8F1Fh8EcXAtAA3n2r7H-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="568" y="1090" />
+                <mxPoint x="568" y="1027" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
