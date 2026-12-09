@@ -1,3 +1,4 @@
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
@@ -22,7 +23,7 @@ public class ForumServlet extends HttpServlet {
     private static final int MAX_COMMENT_LENGTH = 500;
 
     private static final Pattern COMMENT_WHITELIST =
-            Pattern.compile("^[\\p{L}\\p{N}\\s.,!?'\"():;@#%&/+=_-]+$");
+            Pattern.compile("^[\\p{L}\\p{N}\\s.,!?()'\";:@#%&/+=_-]+$");
 
     @Override
     protected void doGet(HttpServletRequest req,
