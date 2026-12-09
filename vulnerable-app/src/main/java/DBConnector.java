@@ -6,7 +6,7 @@ public class DBConnector {
 
     // FLAW 6: Hardcoded database credentials
     private static final String DB_URL =
-            "jdbc:mysql://localhost:3306/educampus";
+            "jdbc:mariadb://localhost:3306/educampus";
 
     private static final String DB_USERNAME = "admin";
     private static final String DB_PASSWORD = "admin123";
