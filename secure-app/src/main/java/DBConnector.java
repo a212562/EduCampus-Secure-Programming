@@ -5,7 +5,7 @@ import java.sql.SQLException;
 public class DBConnector {
 
     private static final String DB_URL =
-            "jdbc:mysql://localhost:3306/educampus";
+            "jdbc:mariadb://localhost:3306/educampus";
 
     public static Connection getConnection() throws SQLException {
 
