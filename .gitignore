@@ -1,0 +1,13 @@
+target/
+*.class
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.project
+.classpath
+.settings/
+# uploaded files during exploit demos
+**/src/main/webapp/uploads/*
+!**/src/main/webapp/uploads/.gitkeep
