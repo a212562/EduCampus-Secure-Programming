@@ -1,53 +1,116 @@
+
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import org.mindrot.jbcrypt.BCrypt;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import java.io.IOException;
 
 @WebServlet("/login")
 public class SessionManager extends HttpServlet {
 
-    private static final int SESSION_TIMEOUT = 900; // 15 minutes
+    private static final long serialVersionUID = 1L;
+    private static final int SESSION_TIMEOUT = 900;
 
+    @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
             throws ServletException, IOException {
 
+        request.setCharacterEncoding("UTF-8");
+
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
-        // Authenticate user
-        if (!authenticate(username, password)) {
-            response.sendError(
-                HttpServletResponse.SC_UNAUTHORIZED,
-                "Invalid username or password"
+        if (username == null || password == null ||
+                username.trim().isEmpty() || password.isEmpty()) {
+
+            response.sendRedirect(
+                request.getContextPath() + "/?error=1"
             );
             return;
         }
 
-        // Create or retrieve the existing session
-        HttpSession session = request.getSession(true);
+        try {
+            String sql = "SELECT id, username, password_hash, role " +
+                         "FROM users WHERE username = ?";
 
-        // FIX 1: Regenerate session ID after successful login
-        request.changeSessionId();
+            try (Connection connection = DBConnector.getConnection();
+                 PreparedStatement statement =
+                         connection.prepareStatement(sql)) {
 
-        // Store authenticated user information
-        session.setAttribute("authenticatedUser", username);
+                statement.setString(1, username.trim());
 
-        // FIX 2: Set idle session timeout to 15 minutes
-        session.setMaxInactiveInterval(SESSION_TIMEOUT);
+                try (ResultSet result = statement.executeQuery()) {
 
-        // Redirect user after successful login
-        response.sendRedirect(
-            request.getContextPath() + "/dashboard"
-        );
-    }
+                    if (result.next()) {
 
-    // Illustrative authentication placeholder
-    private boolean authenticate(String username, String password) {
-        // Replace with the application's actual authentication logic
-        return false;
+                        String storedHash =
+                                result.getString("password_hash");
+
+                        if (storedHash != null &&
+                                BCrypt.checkpw(password, storedHash)) {
+
+                            // Invalidate any existing session
+                            HttpSession oldSession =
+                                    request.getSession(false);
+
+                            if (oldSession != null) {
+                                oldSession.invalidate();
+                            }
+
+                            // Create a new authenticated session
+                            HttpSession session =
+                                    request.getSession(true);
+
+                            session.setAttribute(
+                                "authenticatedUser",
+                                result.getString("username")
+                            );
+
+                            session.setAttribute(
+                                "userRole",
+                                result.getString("role")
+                            );
+
+                            session.setMaxInactiveInterval(
+                                SESSION_TIMEOUT
+                            );
+
+                            response.sendRedirect(
+                                request.getContextPath() +
+                                "/dashboard.jsp"
+                            );
+
+                            return;
+                        }
+                    }
+                }
+            }
+
+            // Invalid username or password
+            response.sendRedirect(
+                request.getContextPath() + "/?error=1"
+            );
+
+        } catch (SQLException e) {
+
+            getServletContext().log(
+                "Database authentication error", e
+            );
+
+            response.sendError(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                "Unable to process login at this time."
+            );
+        }
     }
 }

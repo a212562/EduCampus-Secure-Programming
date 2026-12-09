@@ -36,7 +36,7 @@
         <!-- Secure session cookie settings -->
         <cookie-config>
             <http-only>true</http-only>
-            <secure>true</secure>
+            <secure>false</secure>
         </cookie-config>
 
         <!-- Use cookies for session tracking only -->
