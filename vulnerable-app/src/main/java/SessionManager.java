@@ -4,7 +4,11 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
 @WebServlet("/login")
 public class SessionManager extends HttpServlet {
@@ -39,9 +43,27 @@ public class SessionManager extends HttpServlet {
         }
     }
 
-    // Illustrative authentication placeholder
+    // Database authentication for vulnerable application
     private boolean authenticate(String username, String password) {
-        // Replace with the application's actual authentication logic
-        return false;
+
+        if (username == null || password == null) {
+            return false;
+        }
+
+        // Intentionally vulnerable SQL query for demonstration
+        String sql = "SELECT * FROM users WHERE username = '"
+                     + username + "' AND password = '"
+                     + password + "'";
+
+        try (Connection connection = DBConnector.getConnection();
+             Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery(sql)) {
+
+            return result.next();
+
+        } catch (Exception e) {
+            getServletContext().log("Authentication error", e);
+            return false;
+        }
     }
 }
