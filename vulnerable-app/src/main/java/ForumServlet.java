@@ -1,8 +1,3 @@
-package my.edu.educampus.forum;
-
-import my.edu.educampus.auth.SessionManager;
-import my.edu.educampus.db.DBConnector;
-
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
