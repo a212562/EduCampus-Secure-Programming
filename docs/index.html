@@ -63,9 +63,49 @@
     <section class="section soft-section" id="analysis">
       <div class="section-heading"><p class="eyebrow">03 / SECURITY ANALYSIS &amp; DESIGN</p><h2>Thinking like a security team.</h2><p>Document the threat analysis and design work completed before and during implementation.</p></div>
       <div class="analysis-grid">
-        <article class="analysis-card"><span class="number">A</span><h3>Data Flow Diagram (DFD)</h3><p>Show how information moves between users, the EduCampus application, server components and the database.</p><div class="upload-placeholder">Add DFD image here</div></article>
-        <article class="analysis-card"><span class="number">B</span><h3>STRIDE Threat Modelling</h3><p>Present the threats considered during the security analysis and explain the relevant risks to the application.</p><div class="upload-placeholder">Add STRIDE matrix here</div></article>
-        <article class="analysis-card"><span class="number">C</span><h3>Security Findings</h3><p>Summarise the six identified vulnerabilities and connect each finding to its affected component.</p><div class="upload-placeholder">Add findings / assessment evidence</div></article>
+        <article class="analysis-card">
+          <span class="number">A</span>
+          <h3>Data Flow Diagram (DFD)</h3>
+          <p>DFD Level 0 and Level 1 illustrate the data flows between external users, the EduCampus application, its processing components and the database.</p>
+          <div class="upload-placeholder">
+           <img src="docs/DFD_Level_0.png" alt="EduCampus Data Flow Diagram Level 0" style="width:100%;height:auto;display:block;">
+            <p>DFD Level 0</p>
+          </div>
+          <div class="upload-placeholder">
+            <img src="docs/DFD_Level_1.png" alt="EduCampus Data Flow Diagram Level 1" style="width:100%;height:auto;display:block;">
+            <p>DFD Level 1</p>
+          </div>
+        </article>
+
+        <article class="analysis-card">
+          <span class="number">B</span>
+          <h3>STRIDE Threat Modelling</h3>
+          <p>The STRIDE model was used to classify threats affecting the EduCampus system.</p>
+          <div class="testing-table-wrap">
+            <table>
+              <thead><tr><th>Threat</th><th>Potential security concern</th></tr></thead>
+              <tbody>
+                <tr><td>Spoofing</td><td>Impersonation through compromised or improperly managed user sessions.</td></tr>
+                <tr><td>Tampering</td><td>Unauthorised modification of application data or submitted values.</td></tr>
+                <tr><td>Repudiation</td><td>Insufficient logging or audit evidence to trace actions.</td></tr>
+                <tr><td>Information Disclosure</td><td>Exposure of sensitive data, error details or credentials.</td></tr>
+                <tr><td>Denial of Service</td><td>Abuse of application resources that affects availability.</td></tr>
+                <tr><td>Elevation of Privilege</td><td>Gaining access to functions or resources beyond assigned permissions.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="analysis-card">
+          <span class="number">C</span>
+          <h3>Security Findings</h3>
+          <p>The assessment identified six vulnerabilities across the EduCampus application. Auni's assigned analysis focuses on Flaw 2: Session Fixation and Missing Session Timeout.</p>
+          <ul>
+            <li>Session ID is not regenerated after successful authentication.</li>
+            <li>Session inactivity timeout is missing or excessively long.</li>
+            <li>An existing session may remain usable after a user leaves a shared device unattended.</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -85,35 +125,177 @@
     <section class="section detail-section">
       <div class="section-heading"><p class="eyebrow">05 / BEFORE &amp; AFTER</p><h2>Explore each security improvement.</h2><p>Replace the clearly marked evidence placeholders with the group's actual source code, screenshots and video links.</p></div>
       <div class="detail-list">
-        <article class="detail-card" id="flaw-xss"><div class="detail-heading"><span>01</span><div><p class="owner">ATHIERAH · MEMBER 2</p><h3>Stored Cross-Site Scripting (XSS)</h3></div></div><p class="detail-desc">Explain where untrusted forum content enters the application, how it is stored and how it could be rendered unsafely.</p><div class="code-grid"><div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable ForumServlet code here.</code></pre></div><div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the refactored ForumServlet code here.
-// Include output encoding and input validation.</code></pre></div></div><p class="mitigation"><b>Mitigation:</b> Document the actual validation and output-encoding measures implemented by the group.</p><div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div></article>
-        <article class="detail-card" id="flaw-session"><div class="detail-heading"><span>02</span><div><p class="owner">AUNI · MEMBER 1</p><h3>Session Fixation &amp; Missing Session Timeout</h3></div></div><p class="detail-desc">Explain how the original session was managed and why session identifiers and inactivity limits matter after authentication.</p><div class="code-grid"><div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable SessionManager code here.</code></pre></div><div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the secure SessionManager code here.
-// Show session ID regeneration and timeout handling.</code></pre></div></div><p class="mitigation"><b>Mitigation:</b> Describe the session ID regeneration and timeout configuration used in the secure version.</p><div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div></article>
-        <article class="detail-card" id="flaw-upload"><div class="detail-heading"><span>03</span><div><p class="owner">ZAHIRAH · MEMBER 3</p><h3>Insecure File Upload &amp; Path Traversal</h3></div></div><p class="detail-desc">Describe the original upload weaknesses, including file validation and how the destination path was selected.</p><div class="code-grid"><div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable AssignmentUploadServlet code here.</code></pre></div><div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the secure upload implementation here.
-// Include file validation and safe storage handling.</code></pre></div></div><p class="mitigation"><b>Mitigation:</b> Explain the implemented file type/signature checks, size limit and safe filename/storage strategy.</p><div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div></article>
-        <article class="detail-card" id="flaw-errors"><div class="detail-heading"><span>04</span><div><p class="owner">ZAHIRAH · MEMBER 3</p><h3>Stack Trace Exposure &amp; Log Forging</h3></div></div><p class="detail-desc">Explain how detailed exceptions or untrusted log values could reveal internal details or interfere with log interpretation.</p><div class="code-grid"><div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable GradeUpdateServlet code here.</code></pre></div><div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the secure GradeUpdateServlet code here.
-// Show safe client errors and server-side logging.</code></pre></div></div><p class="mitigation"><b>Mitigation:</b> Describe generic client-facing errors, server-side diagnostics and any log sanitisation implemented.</p><div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div></article>
-        <article class="detail-card" id="flaw-sqli"><div class="detail-heading"><span>05</span><div><p class="owner">ATHIERAH · MEMBER 2</p><h3>SQL Injection</h3></div></div><p class="detail-desc">Describe how untrusted request parameters could affect a dynamically constructed SQL query.</p><div class="code-grid"><div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable AnalyticsServlet query here.</code></pre></div><div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the refactored AnalyticsServlet query here.
-// Show PreparedStatement and parameter binding.</code></pre></div></div><p class="mitigation"><b>Mitigation:</b> Explain parameterised queries and any input validation used in the secure version.</p><div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div></article>
-        <article class="detail-card" id="flaw-db"><div class="detail-heading"><span>06</span><div><p class="owner">AMELIA · MEMBER 4</p><h3>Hardcoded Database Credentials</h3></div></div><p class="detail-desc">Explain why embedding database usernames or passwords in source code can expose secrets to anyone who can access the code.</p><div class="code-grid"><div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste a sanitised example of the original
+        <article class="detail-card" id="flaw-xss">
+          <div class="detail-heading"><span>01</span><div><p class="owner">ATHIERAH · MEMBER 2</p><h3>Stored Cross-Site Scripting (XSS)</h3></div></div>
+          <p class="detail-desc">Explain where untrusted forum content enters the application, how it is stored and how it could be rendered unsafely.</p>
+          <div class="code-grid">
+            <div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable ForumServlet code here.</code></pre></div>
+            <div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the refactored ForumServlet code here.
+// Include output encoding and input validation.</code></pre></div>
+          </div>
+          <p class="mitigation"><b>Mitigation:</b> Document the actual validation and output-encoding measures implemented by the group.</p>
+          <div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div>
+        </article>
+
+        <article class="detail-card" id="flaw-session">
+          <div class="detail-heading"><span>02</span><div><p class="owner">AUNI · MEMBER 1</p><h3>Session Fixation &amp; Missing Session Timeout</h3></div></div>
+
+          <p class="detail-desc"><b>Vulnerability overview.</b> Session fixation occurs when an application continues using a session identifier that was created before the user authenticated. If an attacker can make a victim use a known session ID, the attacker may be able to access the authenticated session. Missing session timeout is a separate weakness: an authenticated session can remain active for too long when the user becomes inactive or leaves a device unattended.</p>
+
+          <h4>HOW THE FLAW OCCURS</h4>
+          <ul>
+            <li><b>Session fixation:</b> the application creates a session before login but does not issue a new session ID after successful authentication.</li>
+            <li><b>Missing timeout:</b> the application does not set an appropriate inactivity limit, allowing an idle authenticated session to remain valid.</li>
+          </ul>
+
+          <div class="code-grid">
+            <div>
+              <h4>BEFORE · VULNERABLE CODE (ILLUSTRATIVE)</h4>
+              <pre><code>// Illustrative reconstruction of the described weakness.
+// This is not the original EduCampus source code.
+HttpSession session = request.getSession();
+
+// After checking the submitted login details:
+session.setAttribute("username", username);
+// The existing session ID is retained.
+// No inactivity timeout is configured.</code></pre>
+            </div>
+
+            <div>
+              <h4>AFTER · SECURE CODE (SERVLET 3.1+)</h4>
+              <pre><code>protected void doPost(HttpServletRequest request,
+                      HttpServletResponse response)
+        throws ServletException, IOException {
+
+    String username = request.getParameter("username");
+    String password = request.getParameter("password");
+
+    // Demonstration only: replace with real authentication.
+    if (username != null && !username.isBlank()
+            && password != null && !password.isBlank()) {
+
+        HttpSession session = request.getSession(true);
+
+        // Regenerate the session ID after authentication.
+        request.changeSessionId();
+
+        // Limit the session's idle period to 15 minutes.
+        session.setMaxInactiveInterval(15 * 60);
+
+        session.setAttribute("username", username);
+        response.sendRedirect("home.jsp");
+    } else {
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED,
+                           "Invalid login");
+    }
+}</code></pre>
+            </div>
+          </div>
+
+          <h4>SESSION CONFIGURATION · WEB.XML</h4>
+          <pre><code>&lt;session-config&gt;
+    &lt;session-timeout&gt;15&lt;/session-timeout&gt;
+    &lt;cookie-config&gt;
+        &lt;http-only&gt;true&lt;/http-only&gt;
+        &lt;secure&gt;true&lt;/secure&gt;
+    &lt;/cookie-config&gt;
+    &lt;tracking-mode&gt;COOKIE&lt;/tracking-mode&gt;
+&lt;/session-config&gt;</code></pre>
+
+          <p class="mitigation"><b>Mitigation:</b> Regenerate the session ID after successful login using <code>request.changeSessionId()</code>; set an inactivity timeout (15 minutes in this demonstration); invalidate the session during logout; use HTTPS and secure cookie attributes in deployment; and avoid exposing session IDs in URLs. The sample login check above is for demonstrating session handling only and is not production-ready authentication.</p>
+
+          <h4>ATTACK SCENARIOS</h4>
+          <ul>
+            <li><b>Session fixation:</b> attacker causes a victim to use a known session identifier → victim logs in → application retains the same identifier → attacker may reuse it.</li>
+            <li><b>Missing timeout:</b> user logs in on a shared device → user leaves without logging out → session remains active → another person may access the account.</li>
+          </ul>
+
+          <h4>TESTING EVIDENCE TO CAPTURE</h4>
+          <ol>
+            <li>Open browser Developer Tools → Application/Storage → Cookies and record the <code>JSESSIONID</code> before login.</li>
+            <li>Log in and check that the session ID changes after authentication.</li>
+            <li>For the timeout test, set a short timeout temporarily for demonstration, remain inactive, then request a protected page and confirm the session has expired.</li>
+            <li>Capture screenshots of the before/after session IDs and timeout result for the portfolio.</li>
+          </ol>
+
+          <div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div>
+        </article>
+
+        <article class="detail-card" id="flaw-upload">
+          <div class="detail-heading"><span>03</span><div><p class="owner">ZAHIRAH · MEMBER 3</p><h3>Insecure File Upload &amp; Path Traversal</h3></div></div>
+          <p class="detail-desc">Describe the original upload weaknesses, including file validation and how the destination path was selected.</p>
+          <div class="code-grid">
+            <div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable AssignmentUploadServlet code here.</code></pre></div>
+            <div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the secure upload implementation here.
+// Include file validation and safe storage handling.</code></pre></div>
+          </div>
+          <p class="mitigation"><b>Mitigation:</b> Explain the implemented file type/signature checks, size limit and safe filename/storage strategy.</p>
+          <div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div>
+        </article>
+
+        <article class="detail-card" id="flaw-errors">
+          <div class="detail-heading"><span>04</span><div><p class="owner">ZAHIRAH · MEMBER 3</p><h3>Stack Trace Exposure &amp; Log Forging</h3></div></div>
+          <p class="detail-desc">Explain how detailed exceptions or untrusted log values could reveal internal details or interfere with log interpretation.</p>
+          <div class="code-grid">
+            <div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable GradeUpdateServlet code here.</code></pre></div>
+            <div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the secure GradeUpdateServlet code here.
+// Show safe client errors and server-side logging.</code></pre></div>
+          </div>
+          <p class="mitigation"><b>Mitigation:</b> Describe generic client-facing errors, server-side diagnostics and any log sanitisation implemented.</p>
+          <div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div>
+        </article>
+
+        <article class="detail-card" id="flaw-sqli">
+          <div class="detail-heading"><span>05</span><div><p class="owner">ATHIERAH · MEMBER 2</p><h3>SQL Injection</h3></div></div>
+          <p class="detail-desc">Describe how untrusted request parameters could affect a dynamically constructed SQL query.</p>
+          <div class="code-grid">
+            <div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste the original vulnerable AnalyticsServlet query here.</code></pre></div>
+            <div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the refactored AnalyticsServlet query here.
+// Show PreparedStatement and parameter binding.</code></pre></div>
+          </div>
+          <p class="mitigation"><b>Mitigation:</b> Explain parameterised queries and any input validation used in the secure version.</p>
+          <div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div>
+        </article>
+
+        <article class="detail-card" id="flaw-db">
+          <div class="detail-heading"><span>06</span><div><p class="owner">AMELIA · MEMBER 4</p><h3>Hardcoded Database Credentials</h3></div></div>
+          <p class="detail-desc">Explain why embedding database usernames or passwords in source code can expose secrets to anyone who can access the code.</p>
+          <div class="code-grid">
+            <div><h4>BEFORE · VULNERABLE CODE</h4><pre><code>// Paste a sanitised example of the original
 // hardcoded credential configuration.
-// Do not publish a real password.</code></pre></div><div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the secure DBConnector code here.
-// Show credentials loaded from environment variables.</code></pre></div></div><p class="mitigation"><b>Mitigation:</b> Explain how DB_USERNAME and DB_PASSWORD are supplied through environment variables.</p><div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div></article>
+// Do not publish a real password.</code></pre></div>
+            <div><h4>AFTER · SECURE CODE</h4><pre><code>// Paste the secure DBConnector code here.
+// Show credentials loaded from environment variables.</code></pre></div>
+          </div>
+          <p class="mitigation"><b>Mitigation:</b> Explain how DB_USERNAME and DB_PASSWORD are supplied through environment variables.</p>
+          <div class="evidence"><b>Video demonstration</b><a href="#" class="placeholder-link">Add video URL</a></div>
+        </article>
       </div>
     </section>
 
     <section class="section soft-section" id="testing">
       <div class="section-heading"><p class="eyebrow">06 / TESTING &amp; EVIDENCE</p><h2>Show the security checks in action.</h2><p>For every flaw, include evidence of the test and the observed result. Only report tests that were actually performed.</p></div>
-      <div class="testing-table-wrap"><table><thead><tr><th>Flaw</th><th>Evidence to include</th><th>Status</th></tr></thead><tbody>
-        <tr><td>01 · Stored XSS</td><td>Normal input and malicious input test; browser result</td><td><span class="status pending">Add evidence</span></td></tr>
-        <tr><td>02 · Session Fixation</td><td>Session ID before/after login; timeout behaviour</td><td><span class="status pending">Add evidence</span></td></tr>
-        <tr><td>03 · File Upload</td><td>Accepted/rejected file tests; stored file location</td><td><span class="status pending">Add evidence</span></td></tr>
-        <tr><td>04 · Error &amp; Log Forging</td><td>Error response and server log output</td><td><span class="status pending">Add evidence</span></td></tr>
-        <tr><td>05 · SQL Injection</td><td>Normal query and injection test response</td><td><span class="status pending">Add evidence</span></td></tr>
-        <tr><td>06 · DB Credentials</td><td>Configuration showing environment-based secrets</td><td><span class="status pending">Add evidence</span></td></tr>
-      </tbody></table></div>
-      <div class="repo-panel"><div><p class="eyebrow">PROJECT SOURCE CODE</p><h3>Explore our GitHub repository.</h3><p>Link the repository used by the group and include the final SAST report.</p></div><a class="btn secondary" href="https://github.com/a212562/EduCampus-Secure-Programming" target="_blank" rel="noopener">Open GitHub ↗</a></div>
-      <div class="resource-grid"><article class="resource-card"><h3>Repository structure</h3><p>Add a screenshot or short explanation of the vulnerable app, secure app, database and exploit scripts.</p></article><article class="resource-card"><h3>SAST report</h3><p>Embed or link the group's final Static Application Security Testing report.</p><a href="#" class="placeholder-link">Add SAST report link</a></article></div>
+      <div class="testing-table-wrap">
+        <table>
+          <thead><tr><th>Flaw</th><th>Evidence to include</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>01 · Stored XSS</td><td>Normal input and malicious input test; browser result</td><td><span class="status pending">Add evidence</span></td></tr>
+            <tr><td>02 · Session Fixation</td><td>Session ID before/after login; timeout behaviour</td><td><span class="status pending">Add evidence</span></td></tr>
+            <tr><td>03 · File Upload</td><td>Accepted/rejected file tests; stored file location</td><td><span class="status pending">Add evidence</span></td></tr>
+            <tr><td>04 · Error &amp; Log Forging</td><td>Error response and server log output</td><td><span class="status pending">Add evidence</span></td></tr>
+            <tr><td>05 · SQL Injection</td><td>Normal query and injection test response</td><td><span class="status pending">Add evidence</span></td></tr>
+            <tr><td>06 · DB Credentials</td><td>Configuration showing environment-based secrets</td><td><span class="status pending">Add evidence</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="repo-panel">
+        <div><p class="eyebrow">PROJECT SOURCE CODE</p><h3>Explore our GitHub repository.</h3><p>Link the repository used by the group and include the final SAST report.</p></div>
+        <a class="btn secondary" href="https://github.com/a212562/EduCampus-Secure-Programming" target="_blank" rel="noopener">Open GitHub ↗</a>
+      </div>
+      <div class="resource-grid">
+        <article class="resource-card"><h3>Repository structure</h3><p>Add a screenshot or short explanation of the vulnerable app, secure app, database and exploit scripts.</p></article>
+        <article class="resource-card"><h3>SAST report</h3><p>Embed or link the group's final Static Application Security Testing report.</p><a href="#" class="placeholder-link">Add SAST report link</a></article>
+      </div>
     </section>
 
     <section class="section" id="resources">
@@ -128,15 +310,34 @@
 
     <section class="section reflection-section" id="reflection">
       <div class="section-heading"><p class="eyebrow">08 / REFLECTION &amp; LEARNING JOURNEY</p><h2>What we learned along the way.</h2><p>Use this section to document the group's actual experience, challenges and lessons learned.</p></div>
-      <div class="reflection-grid"><article><h3>Our learning journey</h3><p>Describe how the group identified the vulnerabilities, investigated the affected components, implemented mitigations and tested the updated application.</p></article><article><h3>Challenges &amp; solutions</h3><p>Describe real challenges encountered during coding, integration, testing or collaboration, and how the group addressed them.</p></article><article><h3>Individual reflections</h3><p>Add a short reflection from each member about their assigned responsibility and what they learned about secure programming.</p></article></div>
+      <div class="reflection-grid">
+        <article><h3>Our learning journey</h3><p>Describe how the group identified the vulnerabilities, investigated the affected components, implemented mitigations and tested the updated application.</p></article>
+        <article><h3>Challenges &amp; solutions</h3><p>Describe real challenges encountered during coding, integration, testing or collaboration, and how the group addressed them.</p></article>
+        <article><h3>Individual reflections</h3><p>Add a short reflection from each member about their assigned responsibility and what they learned about secure programming.</p></article>
+      </div>
     </section>
 
     <section class="section conclusion" id="references">
-      <p class="eyebrow">09 / CONCLUSION &amp; REFERENCES</p><h2>Security is part of every stage of development.</h2><p>This case study demonstrates the importance of identifying weaknesses, applying secure coding practices and validating improvements through testing. Add the group's final project-specific conclusion here.</p>
-      <h3>References</h3><ol><li>OWASP Foundation. <a href="https://owasp.org/" target="_blank" rel="noopener">OWASP – Open Worldwide Application Security Project</a>.</li><li>OWASP Cheat Sheet Series. <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">Cheat Sheet Series</a>.</li><li>Add all additional papers, documentation, tutorials and video sources used by the group.</li></ol>
+      <p class="eyebrow">09 / CONCLUSION &amp; REFERENCES</p>
+      <h2>Security is part of every stage of development.</h2>
+      <p>This case study demonstrates the importance of identifying weaknesses, applying secure coding practices and validating improvements through testing. Add the group's final project-specific conclusion here.</p>
+      <h3>References</h3>
+      <ol>
+        <li>OWASP Foundation. <a href="https://owasp.org/" target="_blank" rel="noopener">OWASP – Open Worldwide Application Security Project</a>.</li>
+        <li>OWASP Cheat Sheet Series. <a href="https://cheatsheetseries.owasp.org/" target="_blank" rel="noopener">Cheat Sheet Series</a>.</li>
+        <li>MITRE. <a href="https://cwe.mitre.org/data/definitions/384.html" target="_blank" rel="noopener">CWE-384: Session Fixation</a>.</li>
+        <li>OWASP Foundation. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener">Session Management Cheat Sheet</a>.</li>
+        <li>Jakarta/Java Servlet Specification. Servlet 3.1+ session ID change support (<code>HttpServletRequest.changeSessionId()</code>).</li>
+        <li>Add all additional papers, documentation, tutorials and video sources used by the group.</li>
+      </ol>
     </section>
   </main>
-  <footer><a class="brand" href="#home"><span class="brand-mark">E</span><span>EduCampus<span class="brand-sub">SECURE PROGRAMMING</span></span></a><p>TTTN3133 · Secure Programming · Case Study 3</p><a href="#home">Back to top ↑</a></footer>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-mark">E</span><span>EduCampus<span class="brand-sub">SECURE PROGRAMMING</span></span></a>
+    <p>TTTN3133 · Secure Programming · Case Study 3</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
