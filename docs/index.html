@@ -203,7 +203,7 @@
           <div class="avatar">AF</div>
           <p class="member-tag">MEMBER 1 · A213605</p>
 
-          <h3>Auni Fatihah binti Nor Hasnan</h3>
+          <h3>Auni Fatinah binti Nor Hasnan</h3>
 
           <p class="role">Security Architect</p>
 
@@ -796,23 +796,74 @@
 
               <h4>BEFORE · VULNERABLE CODE</h4>
 
-              <pre><code>// Illustrative reconstructed code
-// based on the project report.
-// Not claimed to be the original source.
+              <pre><code>import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
-HttpSession session =
-    request.getSession();
+@WebServlet(&quot;/login&quot;)
+public class SessionManager extends HttpServlet {
 
-session.setAttribute(
-    "authenticatedUser",
-    username
-);
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+            throws ServletException, IOException {
 
-// Existing session ID is reused.
-// It is not regenerated.
+        String username = request.getParameter(&quot;username&quot;);
+        String password = request.getParameter(&quot;password&quot;);
 
-// Disables session inactivity timeout.
-session.setMaxInactiveInterval(-1);</code></pre>
+        // Authenticate user
+        if (authenticate(username, password)) {
+
+            // VULNERABILITY 1:
+            // Reuses the existing session ID without regenerating it
+            HttpSession session = request.getSession();
+
+            session.setAttribute(&quot;authenticatedUser&quot;, username);
+
+            // VULNERABILITY 2:
+            // Disables the session idle timeout
+            session.setMaxInactiveInterval(-1);
+
+            response.getWriter().println(&quot;Login successful!&quot;);
+
+        } else {
+            response.sendError(
+                HttpServletResponse.SC_UNAUTHORIZED,
+                &quot;Invalid username or password&quot;
+            );
+        }
+    }
+
+    // Database authentication for vulnerable application
+    private boolean authenticate(String username, String password) {
+
+        if (username == null || password == null) {
+            return false;
+        }
+
+        // Intentionally vulnerable SQL query for demonstration
+        String sql = &quot;SELECT * FROM users WHERE username = &#x27;&quot;
+                   + username + &quot;&#x27; AND password = &#x27;&quot;
+                   + password + &quot;&#x27;&quot;;
+
+        try (Connection connection = DBConnector.getConnection();
+             Statement statement = connection.createStatement();
+             ResultSet result = statement.executeQuery(sql)) {
+
+            return result.next();
+
+        } catch (Exception e) {
+            getServletContext().log(&quot;Authentication error&quot;, e);
+            return false;
+        }
+    }
+}</code></pre>
 
               <p class="code-note">
                 This example illustrates the weaknesses
@@ -826,22 +877,119 @@ session.setMaxInactiveInterval(-1);</code></pre>
 
               <h4>AFTER · SECURE CODE</h4>
 
-              <pre><code>// After successful credential verification:
+              <pre><code>import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
-HttpSession session =
-    request.getSession();
+import org.mindrot.jbcrypt.BCrypt;
 
-// Generate a new session ID after login.
-request.changeSessionId();
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
-// Set inactivity timeout to 15 minutes.
-session.setMaxInactiveInterval(900);
+@WebServlet(&quot;/login&quot;)
+public class SessionManager extends HttpServlet {
 
-// Store the authenticated user.
-session.setAttribute(
-    "authenticatedUser",
-    username
-);</code></pre>
+    private static final long serialVersionUID = 1L;
+    private static final int SESSION_TIMEOUT = 900;
+
+    @Override
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+            throws ServletException, IOException {
+
+        request.setCharacterEncoding(&quot;UTF-8&quot;);
+
+        String username = request.getParameter(&quot;username&quot;);
+        String password = request.getParameter(&quot;password&quot;);
+
+        if (username == null || password == null ||
+                username.trim().isEmpty() || password.isEmpty()) {
+
+            response.sendRedirect(
+                request.getContextPath() + &quot;/?error=1&quot;
+            );
+            return;
+        }
+
+        try {
+
+            String sql = &quot;SELECT id, username, password_hash, role &quot; +
+                         &quot;FROM users WHERE username = ?&quot;;
+
+            try (Connection connection = DBConnector.getConnection();
+                 PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+                statement.setString(1, username.trim());
+
+                try (ResultSet result = statement.executeQuery()) {
+
+                    if (result.next()) {
+
+                        String storedHash =
+                            result.getString(&quot;password_hash&quot;);
+
+                        if (storedHash != null &amp;&amp;
+                                BCrypt.checkpw(password, storedHash)) {
+
+                            // Obtain or create the session
+                            HttpSession session =
+                                request.getSession(true);
+
+                            // Regenerate session ID after authentication
+                            request.changeSessionId();
+
+                            // Store authenticated user information
+                            session.setAttribute(
+                                &quot;authenticatedUser&quot;,
+                                result.getString(&quot;username&quot;)
+                            );
+
+                            session.setAttribute(
+                                &quot;userRole&quot;,
+                                result.getString(&quot;role&quot;)
+                            );
+
+                            // Set session inactivity timeout to 15 minutes
+                            session.setMaxInactiveInterval(
+                                SESSION_TIMEOUT
+                            );
+
+                            response.sendRedirect(
+                                request.getContextPath() +
+                                &quot;/dashboard.jsp&quot;
+                            );
+
+                            return;
+                        }
+                    }
+                }
+            }
+
+            // Invalid username or password
+            response.sendRedirect(
+                request.getContextPath() + &quot;/?error=1&quot;
+            );
+
+        } catch (SQLException e) {
+
+            getServletContext().log(
+                &quot;Database authentication error&quot;, e
+            );
+
+            response.sendError(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                &quot;Unable to process login at this time.&quot;
+            );
+        }
+    }
+}</code></pre>
 
               <p class="code-note">
                 The new session ID prevents reuse of
@@ -1904,6 +2052,15 @@ public class GradeUpdateServlet extends HttpServlet {
             must never be trusted. Implementing magic-byte validation, UUID storage
             isolation, and CRLF log sanitisation showed how defense-in-depth protects
             both the server filesystem and audit trail integrity.
+          </p>
+          <p>
+            <b>Auni (Member 1):</b> Working on the system architecture, DFDs and
+            STRIDE threat analysis helped me understand how information moves
+            between users, application processes and internal data stores, and
+            how trust boundaries help identify potential security risks. Studying
+            Session Fixation and missing session timeouts also highlighted the
+            importance of regenerating session IDs after authentication and
+            expiring inactive sessions to reduce the risk of unauthorised access.
           </p>
         </article>
 
