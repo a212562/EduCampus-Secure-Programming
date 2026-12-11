@@ -981,7 +981,7 @@ session.setAttribute(
         </article>
 
 
-        <!-- FLAW 3 -->
+     <!-- FLAW 3: ZAHIRAH -->
 
         <article class="detail-card" id="flaw-upload">
 
@@ -995,32 +995,271 @@ session.setAttribute(
           </div>
 
           <p class="detail-desc">
-            Insufficient file validation and unsafe storage paths
-            may allow unwanted files or unintended file locations.
-            Explain the original upload weaknesses and the
-            mitigation implemented by the group.
+            <b>What is the flaw?</b> Insecure File Upload occurs when an application
+            accepts uploaded files without verifying their extension or actual binary
+            content, allowing attackers to upload executable scripts such as
+            <code>.jsp</code> web shells. Path Traversal occurs when the server trusts
+            the raw client-supplied filename, allowing path sequences like
+            <code>../</code> to escape the intended upload folder.
+
+            In EduCampus, the weakness is identified in
+            <code>AssignmentUploadServlet.java</code> (<code>/uploadAssignment</code>),
+            which saves files directly inside Apache Tomcat's public
+            <code>/uploads/</code> directory using the unvalidated filename from the
+            request.
           </p>
+
+
+          <h4>HOW THE VULNERABILITY OCCURS</h4>
+
+          <ol>
+            <li>The attacker prepares a malicious JSP web shell (<code>shell.jsp</code>) containing OS command execution code.</li>
+            <li>The attacker sends a <code>POST /uploadAssignment</code> request with the malicious file attached.</li>
+            <li>The servlet skips file extension and binary magic-byte validation, accepting the executable script.</li>
+            <li>The servlet resolves the destination using <code>getServletContext().getRealPath("")</code> and saves the file inside the public web root.</li>
+            <li>The attacker accesses <code>/uploads/shell.jsp?cmd=whoami</code> directly via a web browser.</li>
+            <li>Tomcat compiles and executes the JSP file, granting the attacker Remote Code Execution (RCE) on the server.</li>
+          </ol>
+
+
+          <h4>CODE COMPARISON</h4>
 
           <div class="code-grid">
 
             <div>
+
               <h4>BEFORE · VULNERABLE CODE</h4>
-              <pre><code>// Insert the original vulnerable
-// AssignmentUploadServlet code here.</code></pre>
+
+              <pre><code>import java.io.File;
+import java.io.IOException;
+import java.nio.file.Paths;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Part;
+
+@WebServlet("/uploadAssignment")
+@MultipartConfig
+public class AssignmentUploadServlet extends HttpServlet {
+
+    @Override
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        Part filePart = request.getPart("assignmentFile");
+        // FLAW 3A: Trusts raw client-supplied filename
+        String fileName = Paths.get(
+            filePart.getSubmittedFileName()).getFileName().toString();
+
+        // FLAW 3B: Saves directly inside public web root (/uploads/)
+        String uploadPath = getServletContext().getRealPath("")
+            + File.separator + "uploads";
+        File uploadDir = new File(uploadPath);
+        if (!uploadDir.exists()) {
+            uploadDir.mkdirs();
+        }
+
+        // FLAW 3C: No extension or magic-byte validation
+        filePart.write(uploadPath + File.separator + fileName);
+
+        response.getWriter().println(
+            "Assignment uploaded successfully: " + fileName);
+    }
+}</code></pre>
+
+              <p class="code-note">
+                Accepts any file type without inspection and writes it
+                inside a publicly accessible Tomcat directory.
+              </p>
+
             </div>
 
+
             <div>
+
               <h4>AFTER · SECURE CODE</h4>
-              <pre><code>// Insert the secure upload
-// implementation here.</code></pre>
+
+              <pre><code>import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Paths;
+import java.util.UUID;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Part;
+
+@WebServlet("/uploadAssignment")
+@MultipartConfig(maxFileSize = 5 * 1024 * 1024) // 5 MB limit
+public class AssignmentUploadServlet extends HttpServlet {
+
+    // FIX 3B: Store uploaded files outside the public web root
+    private static final String SECURE_UPLOAD_DIR =
+        System.getProperty("user.home")
+        + File.separator + "EduCampus_Secure_Uploads";
+
+    @Override
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        Part filePart = request.getPart("assignmentFile");
+        if (filePart == null || filePart.getSubmittedFileName() == null
+                || filePart.getSubmittedFileName().isEmpty()) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                "No assignment file provided.");
+            return;
+        }
+
+        String submittedName = Paths.get(
+            filePart.getSubmittedFileName()).getFileName().toString();
+        String extension = getFileExtension(submittedName).toLowerCase();
+
+        // FIX 3C (Part 1): Enforce strict allow-list (.pdf & .docx)
+        if (!extension.equals(".pdf") &amp;&amp; !extension.equals(".docx")) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                "Invalid file type. Only PDF and DOCX are allowed.");
+            return;
+        }
+
+        // FIX 3C (Part 2): Verify binary magic bytes
+        try (InputStream is = filePart.getInputStream()) {
+            if (!isValidMagicBytes(is, extension)) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "File content does not match allowed format.");
+                return;
+            }
+        }
+
+        // FIX 3A: Replace client filename with random UUID
+        String safeFileName = UUID.randomUUID().toString() + extension;
+
+        File uploadDir = new File(SECURE_UPLOAD_DIR);
+        if (!uploadDir.exists()) {
+            uploadDir.mkdirs();
+        }
+
+        filePart.write(SECURE_UPLOAD_DIR + File.separator + safeFileName);
+        response.getWriter().println("Assignment uploaded securely.");
+    }
+
+    private boolean isValidMagicBytes(InputStream is, String ext)
+            throws IOException {
+        byte[] header = new byte[4];
+        if (is.read(header) &lt; 4) return false;
+        if (ext.equals(".pdf")) {
+            return header[0] == 0x25 &amp;&amp; header[1] == 0x50
+                &amp;&amp; header[2] == 0x44 &amp;&amp; header[3] == 0x46; // %PDF
+        }
+        if (ext.equals(".docx")) {
+            return header[0] == 0x50 &amp;&amp; header[1] == 0x4B
+                &amp;&amp; header[2] == 0x03 &amp;&amp; header[3] == 0x04; // PK..
+        }
+        return false;
+    }
+
+    private String getFileExtension(String fileName) {
+        int lastDot = fileName.lastIndexOf('.');
+        return (lastDot == -1) ? "" : fileName.substring(lastDot);
+    }
+}</code></pre>
+
+              <p class="code-note">
+                Enforces extension allow-listing, binary header checks,
+                UUID renaming, and externalized storage outside Tomcat.
+              </p>
+
             </div>
 
           </div>
 
+
+          <h4>SECURITY IMPACTS</h4>
+
+          <ol>
+            <li>
+              <b>Remote Code Execution (RCE):</b>
+              Attackers can execute arbitrary OS commands on the EduCampus
+              server through an uploaded <code>.jsp</code> web shell.
+            </li>
+
+            <li>
+              <b>Unauthorised File Overwrite:</b>
+              Path traversal payloads can overwrite existing student
+              submissions or critical configuration files.
+            </li>
+
+            <li>
+              <b>Full System Compromise:</b>
+              Server-level access allows attackers to extract database
+              credentials and alter academic grade records.
+            </li>
+          </ol>
+
+
+          <h4>MITIGATION</h4>
+
+          <ul>
+            <li>
+              <b>Enforce an extension allow-list:</b>
+              Restrict uploads strictly to <code>.pdf</code> and
+              <code>.docx</code> formats and cap file size at 5 MB.
+            </li>
+
+            <li>
+              <b>Validate binary magic bytes:</b>
+              Inspect the first 4 bytes (<code>%PDF</code> for PDF and
+              <code>PK..</code> for DOCX) to block renamed scripts.
+            </li>
+
+            <li>
+              <b>Randomise filenames with UUID:</b>
+              Discard the user's filename completely and assign a
+              <code>UUID.randomUUID()</code> name to eliminate path traversal.
+            </li>
+
+            <li>
+              <b>Isolate storage outside web root:</b>
+              Save uploaded files in an external directory outside
+              <code>webapps</code> so they cannot be invoked via URL.
+            </li>
+          </ul>
+
+
+          <h4>TESTING EVIDENCE TO CAPTURE</h4>
+
+          <ol>
+            <li>
+              Attempt to upload <code>shell.jsp</code> or a renamed
+              <code>shell.pdf</code> and verify that the server returns
+              <code>HTTP 400 Bad Request</code>.
+            </li>
+
+            <li>
+              Upload a valid <code>.pdf</code> assignment and confirm the
+              confirmation message appears.
+            </li>
+
+            <li>
+              Inspect the <code>EduCampus_Secure_Uploads</code> folder outside
+              Tomcat to confirm the file is stored under a randomized UUID name.
+            </li>
+          </ol>
+
+
           <p class="mitigation">
-            <b>Mitigation:</b> Explain file validation,
-            size restrictions and safe storage handling.
+            <b>Implementation note:</b> Mapped to OWASP Top 10 A01:2021
+            (Broken Access Control) and A04:2021 (Insecure Design), as well
+            as the Input Validation and Representation kingdom.
           </p>
+
 
           <div class="evidence">
             <b>Video demonstration</b>
@@ -1029,8 +1268,7 @@ session.setAttribute(
 
         </article>
 
-
-        <!-- FLAW 4 -->
+       <!-- FLAW 4: ZAHIRAH -->
 
         <article class="detail-card" id="flaw-errors">
 
@@ -1044,32 +1282,288 @@ session.setAttribute(
           </div>
 
           <p class="detail-desc">
-            Detailed internal errors shown to users may reveal
-            implementation information. Unsafe log handling
-            may also undermine the reliability of application
-            audit records.
+            <b>What is the flaw?</b> Stack Trace Exposure occurs when unhandled
+            exceptions dump raw internal Java error traces directly into the HTTP
+            response, exposing class names, file paths, and framework versions.
+            Log Forging (CRLF Injection) occurs when user input containing newline
+            characters (<code>\r</code> or <code>\n</code>) is written directly to
+            server logs, enabling attackers to inject forged audit entries.
+
+            In EduCampus, both weaknesses exist in
+            <code>GradeUpdateServlet.java</code> (<code>/updateGrade</code>),
+            where exceptions trigger <code>e.printStackTrace(out)</code> and
+            request parameters are logged without sanitisation.
           </p>
+
+
+          <h4>HOW THE VULNERABILITY OCCURS</h4>
+
+          <p><b>A. Stack Trace Exposure</b></p>
+
+          <ol>
+            <li>The attacker sends a <code>POST /updateGrade</code> request with a non-numeric value such as <code>grade=INVALID</code>.</li>
+            <li><code>Double.parseDouble(gradeStr)</code> throws an unhandled <code>NumberFormatException</code>.</li>
+            <li>The <code>catch (Exception e)</code> block invokes <code>e.printStackTrace(out)</code> directly to the HTTP response writer.</li>
+            <li>The browser displays the complete internal Java stack trace to the attacker.</li>
+          </ol>
+
+
+          <p><b>B. CRLF Log Forging</b></p>
+
+          <ol>
+            <li>The attacker submits URL-encoded newline characters (<code>%0d%0a</code>) inside the <code>remarks</code> parameter.</li>
+            <li><code>GradeUpdateServlet</code> concatenates the unsanitised input directly into <code>LOGGER.info(...)</code>.</li>
+            <li>The newline characters split a single audit record into two separate log lines, fabricating a fake administrator entry.</li>
+          </ol>
+
+
+          <h4>CODE COMPARISON</h4>
 
           <div class="code-grid">
 
             <div>
+
               <h4>BEFORE · VULNERABLE CODE</h4>
-              <pre><code>// Insert the original vulnerable
-// error-handling code here.</code></pre>
+
+              <pre><code>import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.util.logging.Logger;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/updateGrade")
+public class GradeUpdateServlet extends HttpServlet {
+    private static final Logger LOGGER =
+        Logger.getLogger(GradeUpdateServlet.class.getName());
+
+    @Override
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String studentId = request.getParameter("studentId");
+        String courseCode = request.getParameter("courseCode");
+        String gradeStr = request.getParameter("grade");
+        String remarks = request.getParameter("remarks");
+
+        try {
+            double grade = Double.parseDouble(gradeStr);
+
+            // FLAW 4B: Unsanitized user input written to log
+            LOGGER.info("Grade updated for Student=" + studentId
+                + " Course=" + courseCode
+                + " Grade=" + grade + " Remarks=" + remarks);
+
+            try (Connection conn = DBConnector.getConnection();
+                 PreparedStatement ps = conn.prepareStatement(
+                     "UPDATE grades SET grade = ?, remarks = ? "
+                     + "WHERE student_id = ? AND course_code = ?")) {
+                ps.setDouble(1, grade);
+                ps.setString(2, remarks);
+                ps.setString(3, studentId);
+                ps.setString(4, courseCode);
+                ps.executeUpdate();
+            }
+
+            response.getWriter().println("Grade updated successfully.");
+
+        } catch (Exception e) {
+            // FLAW 4A: Raw stack trace exposed in HTTP response
+            response.setStatus(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            PrintWriter out = response.getWriter();
+            e.printStackTrace(out);
+        }
+    }
+}</code></pre>
+
+              <p class="code-note">
+                Dumps raw stack traces to the client browser and writes
+                unfiltered newline characters into server audit logs.
+              </p>
+
             </div>
 
+
             <div>
+
               <h4>AFTER · SECURE CODE</h4>
-              <pre><code>// Insert the secure error-handling
-// and logging implementation here.</code></pre>
+
+              <pre><code>import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/updateGrade")
+public class GradeUpdateServlet extends HttpServlet {
+    private static final Logger LOGGER =
+        Logger.getLogger(GradeUpdateServlet.class.getName());
+
+    // FIX 4B: Strip Carriage Return (\r) and Line Feed (\n)
+    private String sanitizeLog(String input) {
+        if (input == null) {
+            return "null";
+        }
+        return input.replaceAll("[\\r\\n]", "_");
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String studentId = request.getParameter("studentId");
+        String courseCode = request.getParameter("courseCode");
+        String gradeStr = request.getParameter("grade");
+        String remarks = request.getParameter("remarks");
+
+        try {
+            double grade = Double.parseDouble(gradeStr);
+
+            // Log sanitized inputs safely
+            LOGGER.info("Grade updated for Student="
+                + sanitizeLog(studentId)
+                + " Course=" + sanitizeLog(courseCode)
+                + " Grade=" + grade
+                + " Remarks=" + sanitizeLog(remarks));
+
+            try (Connection conn = DBConnector.getConnection();
+                 PreparedStatement ps = conn.prepareStatement(
+                     "UPDATE grades SET grade = ?, remarks = ? "
+                     + "WHERE student_id = ? AND course_code = ?")) {
+                ps.setDouble(1, grade);
+                ps.setString(2, remarks);
+                ps.setString(3, studentId);
+                ps.setString(4, courseCode);
+                ps.executeUpdate();
+            }
+
+            response.getWriter().println("Grade updated successfully.");
+
+        } catch (NumberFormatException e) {
+            // FIX 4A: Log internally; return safe HTTP 400
+            LOGGER.log(Level.WARNING,
+                "Invalid grade format for Student="
+                + sanitizeLog(studentId), e);
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                "Invalid grade format.");
+        } catch (Exception e) {
+            // FIX 4A: Suppress stack trace; trigger web.xml 500 page
+            LOGGER.log(Level.SEVERE,
+                "Database error updating grade for Student="
+                + sanitizeLog(studentId), e);
+            response.sendError(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                "An internal error occurred.");
+        }
+    }
+}</code></pre>
+
+              <p class="code-note">
+                Sanitises CRLF characters before logging and delegates
+                server exceptions to a generic error page.
+              </p>
+
             </div>
 
           </div>
 
+
+          <h4>CUSTOM ERROR PAGE CONFIGURATION · WEB.XML</h4>
+
+          <pre><code>&lt;error-page&gt;
+    &lt;error-code&gt;500&lt;/error-code&gt;
+    &lt;location&gt;/error-500.html&lt;/location&gt;
+&lt;/error-page&gt;
+
+&lt;error-page&gt;
+    &lt;exception-type&gt;java.lang.Throwable&lt;/exception-type&gt;
+    &lt;location&gt;/error-500.html&lt;/location&gt;
+&lt;/error-page&gt;</code></pre>
+
+
+          <h4>SECURITY IMPACTS</h4>
+
+          <ol>
+            <li>
+              <b>Information Disclosure:</b>
+              Exposed stack traces leak internal class structure, file paths,
+              and database details that aid targeted reconnaissance.
+            </li>
+
+            <li>
+              <b>Compromised Audit Integrity (Repudiation):</b>
+              Attackers can forge fake approval logs to conceal unauthorised
+              grade changes or frame legitimate lecturers.
+            </li>
+
+            <li>
+              <b>Log Monitoring Disruption:</b>
+              Injected line breaks corrupt automated log parsing and alerting
+              pipelines.
+            </li>
+          </ol>
+
+
+          <h4>MITIGATION</h4>
+
+          <ul>
+            <li>
+              <b>Suppress client-side stack traces:</b>
+              Remove <code>e.printStackTrace(out)</code> and return generic
+              HTTP error responses via <code>response.sendError()</code>.
+            </li>
+
+            <li>
+              <b>Configure custom error pages in <code>web.xml</code>:</b>
+              Route HTTP 500 and uncaught <code>Throwable</code> errors to a
+              static <code>error-500.html</code> page while keeping full
+              diagnostics inside private server logs.
+            </li>
+
+            <li>
+              <b>Sanitise log inputs against CRLF injection:</b>
+              Pass all user-supplied strings through <code>sanitizeLog()</code>
+              to replace <code>\r</code> and <code>\n</code> with underscores.
+            </li>
+          </ul>
+
+
+          <h4>TESTING EVIDENCE TO CAPTURE</h4>
+
+          <ol>
+            <li>
+              Submit <code>grade=INVALID</code> to <code>/updateGrade</code>
+              and verify that a clean generic error response is returned
+              instead of a Java stack trace.
+            </li>
+
+            <li>
+              Submit <code>remarks=Passed%0d%0aINFO:%20Admin%20verified</code>
+              and verify in the Tomcat console that the newline is replaced
+              with underscores on a single log line.
+            </li>
+          </ol>
+
+
           <p class="mitigation">
-            <b>Mitigation:</b> Explain generic client-facing
-            errors, server-side diagnostics and log sanitisation.
+            <b>Implementation note:</b> Mapped to OWASP Top 10 A05:2021
+            (Security Misconfiguration) and A09:2021 (Security Logging and
+            Monitoring Failures), as well as the Errors and Input Validation
+            kingdoms.
           </p>
+
 
           <div class="evidence">
             <b>Video demonstration</b>
@@ -1077,7 +1571,6 @@ session.setAttribute(
           </div>
 
         </article>
-
 
         <!-- FLAW 5 -->
 
@@ -1406,9 +1899,11 @@ session.setAttribute(
         <article>
           <h3>Individual Reflections</h3>
           <p>
-            Add a short reflection from each member about
-            their assigned responsibility and what they learned
-            about secure programming.
+            <b>Zahirah (Member 3):</b> Refactoring the file upload and error-handling
+            modules reinforced that client-supplied filenames and raw exception outputs
+            must never be trusted. Implementing magic-byte validation, UUID storage
+            isolation, and CRLF log sanitisation showed how defense-in-depth protects
+            both the server filesystem and audit trail integrity.
           </p>
         </article>
 
