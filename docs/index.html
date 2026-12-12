@@ -16,6 +16,13 @@
 <style>
 .code-selection-note { max-width: 820px; margin: -8px 0 28px; color: var(--muted, #667085); font-size: 0.94rem; line-height: 1.65; }
 .detail-card pre { overflow-x: auto; }
+
+.member-reflection { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(120,130,150,.22); }
+.member-reflection h4 { margin: 0 0 .55rem; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #5276a5); }
+.member-reflection p, .component-summary { line-height: 1.7; }
+.component-summary { margin: 0 0 .9rem; }
+.video-link { display:flex; flex-direction:column; gap:.45rem; margin-top:1rem; padding:1rem; border-radius:12px; background:var(--surface, #f4f6fa); }
+.video-link a { font-weight:700; }
 </style></head>
 <body>
 <!-- ================= HEADER ================= -->
@@ -36,7 +43,7 @@
 <a href="#analysis">Analysis</a>
 <a href="#vulnerabilities">Vulnerabilities</a>
 <a href="#testing">Testing</a>
-<a href="#reflection">Reflection</a>
+<a href="#team">Team &amp; Reflections</a>
 </nav>
 </header>
 <main>
@@ -157,7 +164,7 @@
             DFD, STRIDE Matrix and Flaw 2: Session Fixation
             and Missing Session Timeout.
           </p>
-</article>
+<div class="member-reflection"><h4>Individual Reflection</h4><p>Working on the system architecture, DFDs and STRIDE threat analysis helped me understand how information moves between users, application processes and internal data stores, and how trust boundaries help identify potential security risks. Studying Session Fixation and missing session timeouts also highlighted the importance of regenerating session IDs after authentication and expiring inactive sessions to reduce the risk of unauthorised access.</p></div></article>
 <article class="team-card">
 <div class="avatar">AM</div>
 <p class="member-tag">MEMBER 2 · A211116</p>
@@ -166,7 +173,7 @@
 <p>
             Flaw 1: Stored XSS and Flaw 5: SQL Injection.
           </p>
-</article>
+<div class="member-reflection"><h4>Individual Reflection</h4><p>Through these tasks, I gained a better understanding of how Stored Cross-Site Scripting (XSS) and SQL Injection can compromise web application security. I learned that Stored XSS occurs when malicious scripts are stored in a database and executed when other users access affected content without proper output encoding. I also understood how SQL Injection occurs when user input is directly concatenated into SQL queries, allowing attackers to manipulate queries and potentially access unauthorised information. These tasks gave me practical experience using OWASP Java Encoder, input validation and PreparedStatement to handle user input safely. Overall, they strengthened my understanding of secure coding and database security.</p></div></article>
 <article class="team-card">
 <div class="avatar">ZF</div>
 <p class="member-tag">MEMBER 3 · A212562</p>
@@ -176,7 +183,7 @@
             Flaw 3: File Upload/Path Traversal and
             Flaw 4: Stack Trace Exposure/Log Forging.
           </p>
-</article>
+<div class="member-reflection"><h4>Individual Reflection</h4><p>Working on the file upload and error-handling vulnerabilities helped me understand why client-supplied filenames and raw exception details should not be trusted. Reviewing file validation, safe file storage, CRLF sanitisation and generic error responses showed me how secure coding can protect the server's files and preserve the reliability of application logs.</p></div></article>
 <article class="team-card">
 <div class="avatar">AM</div>
 <p class="member-tag">MEMBER 4 · A213603</p>
@@ -186,7 +193,7 @@
             Flaw 6: Hardcoded DB Password, GitHub repository
             and SAST report.
           </p>
-</article>
+<div class="member-reflection"><h4>Individual Reflection</h4><p>Working on the hardcoded database credentials vulnerability helped me understand the risks of storing sensitive information directly in source code. I learned how exposed credentials can put database records at risk and why applications should retrieve secrets through environment variables instead. Managing the project repository and carrying out SAST verification also helped me appreciate the importance of protecting sensitive files and including security checks as part of the development process.</p></div></article>
 </div>
 <p class="instructor">
 <strong>Lab Instructor:</strong> Ts Dr Nur Hanis Sabrina
@@ -331,39 +338,7 @@
 </ul>
 </article>
 <!-- SYSTEM COMPONENTS -->
-<article class="analysis-card">
-<span class="number">C</span>
-<h3>System Components &amp; Trust Boundaries</h3>
-<h4>EXTERNAL ENTITIES</h4>
-<ul>
-<li>Student</li>
-<li>Faculty / Lecturer</li>
-</ul>
-<h4>SEVEN APPLICATION PROCESSES</h4>
-<ol>
-<li>P1 – Session Management</li>
-<li>P2 – Forum Management</li>
-<li>P3 – Assignment Upload Handler</li>
-<li>P4 – Error Handling and Logging</li>
-<li>P5 – Grade Analytics</li>
-<li>P6 – Grade Submission and Update</li>
-<li>P7 – Database Connector</li>
-</ol>
-<h4>FIVE INTERNAL DATA STORES</h4>
-<ol>
-<li>D1 – User Records</li>
-<li>D2 – Forum Posts</li>
-<li>D3 – Assignment File Storage</li>
-<li>D4 – Student Grade Records</li>
-<li>D5 – Application / Audit Logs</li>
-</ol>
-<h4>TRUST BOUNDARIES</h4>
-<ul>
-<li><b>TB1:</b> External User Zone</li>
-<li><b>TB2:</b> Apache Tomcat / Java Servlet Application</li>
-<li><b>TB3:</b> Internal Data Storage Zone</li>
-</ul>
-</article>
+<article class="analysis-card"><span class="number">C</span><h3>System Components &amp; Trust Boundaries</h3><p>The architecture identifies the main users, application processes, data stores and boundaries where data moves between different levels of trust.</p><h4>External entities</h4><p class="component-summary">Student · Faculty / Lecturer</p><h4>Application processes</h4><p class="component-summary">P1 Session Management · P2 Forum Management · P3 Assignment Upload · P4 Error Handling &amp; Logging · P5 Grade Analytics · P6 Grade Submission &amp; Update · P7 Database Connector</p><h4>Internal data stores</h4><p class="component-summary">D1 User Records · D2 Forum Posts · D3 Assignment File Storage · D4 Student Grade Records · D5 Application / Audit Logs</p><h4>Trust boundaries</h4><p class="component-summary">TB1 External User Zone · TB2 Apache Tomcat / Java Servlet Application · TB3 Internal Data Storage Zone</p></article>
 </div>
 </section>
 <!-- ================= VULNERABILITIES ================= -->
@@ -488,22 +463,18 @@
 </div><p class="code-selection-note">Code excerpts are intentionally limited to the lines that demonstrate each vulnerability and its main security fix. Supporting application code is omitted for readability; refer to the project report for the full implementation.</p>
 <div class="detail-list">
 <!-- FLAW 1 -->
-<article class="detail-card" id="flaw-xss">
-<div class="detail-heading">
+<article class="detail-card" id="flaw-xss"><div class="detail-heading">
 <span>01</span>
 <div>
 <p class="owner">ATHIERAH · MEMBER 2</p>
 <h3>Stored Cross-Site Scripting (XSS)</h3>
 </div>
-</div>
-<p class="detail-desc">
+</div><p class="detail-desc">
             Stored XSS occurs when user-submitted content is saved and later displayed
             without proper output encoding. In EduCampus, a malicious forum comment
             submitted through <code>/forum/post</code> may execute in another user's
             browser when the post is viewed.
-          </p>
-<h4>SIMPLIFIED CODE COMPARISON · FORUMSERVLET.JAVA</h4>
-<div class="code-grid">
+          </p><p class="code-selection-note">The excerpts below show the relevant vulnerable code and the corresponding code changes made for this flaw.</p><h4>SIMPLIFIED CODE COMPARISON · FORUMSERVLET.JAVA</h4><div class="code-grid">
 <div>
 <h4>BEFORE · VULNERABLE</h4>
 <pre><code>// Stored comment is printed as HTML
@@ -521,35 +492,15 @@ out.println("&lt;p&gt;&lt;b&gt;" + safeAuthor + "&lt;/b&gt;&lt;/p&gt;");
 out.println("&lt;p&gt;" + safeContent + "&lt;/p&gt;");</code></pre>
 <p class="code-note">HTML output encoding ensures submitted scripts are displayed as text rather than executed.</p>
 </div>
-</div>
-<p class="mitigation">
-<b>Mitigation:</b> Encode all user-generated content with OWASP Java Encoder's
-            <code>Encode.forHtml()</code> before displaying it in HTML. Validate submitted
-            comments and enforce reasonable length limits, but do not rely on input validation
-            as a replacement for output encoding.
-          </p>
-<h4>ADDITIONAL SECURITY IMPROVEMENTS</h4>
-<ul>
-<li>Never trust user input, even after it has been stored in the database.</li>
-<li>Apply HTML output encoding to both the forum author and comment.</li>
-<li>Use a Content Security Policy (CSP) as an additional layer of protection.</li>
-<li>Avoid unsafe JavaScript methods such as <code>innerHTML</code> when displaying untrusted content.</li>
-</ul>
-<div class="evidence">
-<b>Video demonstration</b>
-<a class="placeholder-link" href="#">Add video URL</a>
-</div>
-</article>
+</div></article>
 <!-- FLAW 2: AUNI -->
-<article class="detail-card" id="flaw-session">
-<div class="detail-heading">
+<article class="detail-card" id="flaw-session"><div class="detail-heading">
 <span>02</span>
 <div>
 <p class="owner">AUNI · MEMBER 1</p>
 <h3>Session Fixation &amp; Missing Session Timeout</h3>
 </div>
-</div>
-<p class="detail-desc">
+</div><p class="detail-desc">
 <b>What is the flaw?</b> Session Fixation occurs when
             a web application fails to regenerate the session ID
             after successful authentication. An attacker who
@@ -564,28 +515,7 @@ out.println("&lt;p&gt;" + safeContent + "&lt;/p&gt;");</code></pre>
             timeouts may leave authenticated sessions active
             when users stop interacting with the application
             or leave their devices unattended.
-          </p>
-<h4>HOW THE VULNERABILITY OCCURS</h4>
-<p><b>A. Session Fixation Attack</b></p>
-<ol>
-<li>The attacker obtains or establishes a session ID known to them.</li>
-<li>The attacker tricks the victim into using the same session ID.</li>
-<li>The victim logs into EduCampus using valid credentials.</li>
-<li>The server reuses the existing session ID without generating a new one.</li>
-<li>The attacker sends a request using the known session ID to impersonate the victim.</li>
-<li>The attacker may gain unauthorised access to the victim's account.</li>
-</ol>
-<p><b>B. Missing Session Timeout Attack</b></p>
-<ol>
-<li>The legitimate user successfully logs into EduCampus.</li>
-<li>The server creates an authenticated session.</li>
-<li>The user leaves the application without logging out.</li>
-<li>The session remains active because no appropriate inactivity timeout is configured.</li>
-<li>An attacker gains access to the unattended device while the session remains active.</li>
-<li>The attacker accesses the victim's account using the still-valid session.</li>
-</ol>
-<h4>CODE COMPARISON</h4>
-<div class="code-grid">
+          </p><p class="code-selection-note">The excerpts below show the relevant vulnerable code and the corresponding code changes made for this flaw.</p><h4>CODE COMPARISON</h4><div class="code-grid">
 <div>
 <h4>BEFORE · VULNERABLE CODE</h4>
 <pre><code>// Vulnerable: keeps the existing session ID
@@ -613,116 +543,22 @@ session.setMaxInactiveInterval(900);</code></pre>
                 the pre-authentication identifier.
               </p>
 </div>
-</div>
-<h4>SESSION SECURITY CONFIGURATION · WEB.XML</h4>
-<pre><code>&lt;session-config&gt;
+</div><h4>SESSION SECURITY CONFIGURATION · WEB.XML</h4><pre><code>&lt;session-config&gt;
     &lt;session-timeout&gt;15&lt;/session-timeout&gt;
     &lt;cookie-config&gt;
         &lt;http-only&gt;true&lt;/http-only&gt;
         &lt;secure&gt;true&lt;/secure&gt;
     &lt;/cookie-config&gt;
     &lt;tracking-mode&gt;COOKIE&lt;/tracking-mode&gt;
-&lt;/session-config&gt;</code></pre>
-<h4>SECURITY IMPACTS</h4>
-<ol>
-<li>
-<b>Unauthorised Account Access:</b>
-              Attackers may impersonate legitimate users by
-              reusing a known or fixed session ID.
-            </li>
-<li>
-<b>Information Disclosure:</b>
-              Attackers may access confidential student records,
-              personal details and academic information.
-            </li>
-<li>
-<b>Unauthorised Activities:</b>
-              Attackers may perform actions within EduCampus
-              using the victim's authenticated session.
-            </li>
-<li>
-<b>Account Compromise:</b>
-              Excessively long-lived sessions increase the risk
-              of unauthorised access, especially when devices
-              are unattended.
-            </li>
-</ol>
-<h4>MITIGATION</h4>
-<ul>
-<li>
-<b>Regenerate the session ID:</b>
-              Use <code>request.changeSessionId()</code>
-              after successful authentication.
-            </li>
-<li>
-<b>Set an inactivity timeout:</b>
-              Configure the session to expire after 15 minutes
-              (900 seconds) of inactivity using
-              <code>setMaxInactiveInterval(900)</code>
-              and the <code>web.xml</code> session timeout.
-            </li>
-<li>
-<b>Strengthen session cookies:</b>
-              Enable <code>HttpOnly</code> and
-              <code>Secure</code>. The Secure attribute
-              requires HTTPS.
-            </li>
-<li>
-<b>Use cookie-only tracking:</b>
-              Set <code>&lt;tracking-mode&gt;COOKIE&lt;/tracking-mode&gt;</code>
-              to avoid transmitting session IDs in URLs.
-            </li>
-<li>
-<b>Secure authentication:</b>
-              Retain proper credential verification,
-              parameterised database queries and secure
-              password verification.
-            </li>
-</ul>
-<h4>TESTING EVIDENCE TO CAPTURE</h4>
-<ol>
-<li>
-              Open browser Developer Tools → Application/Storage
-              → Cookies and record the <code>JSESSIONID</code>
-              before login.
-            </li>
-<li>
-              Log in and verify that the session ID changes
-              after successful authentication.
-            </li>
-<li>
-              Temporarily use a short inactivity timeout
-              for demonstration. Remain inactive, then request
-              a protected page and verify that the session
-              has expired.
-            </li>
-<li>
-              Capture screenshots of the before/after session
-              IDs and timeout results.
-            </li>
-</ol>
-<p class="mitigation">
-<b>Implementation note:</b> The code snippets
-            demonstrate the session-management changes only.
-            A complete secure login implementation must retain
-            proper authentication checks, database query
-            parameterisation and password verification.
-          </p>
-<div class="evidence">
-<b>Video demonstration</b>
-<a class="placeholder-link" href="#">Add video URL</a>
-</div>
-</article>
+&lt;/session-config&gt;</code></pre><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/cpyUAX5p61g?si=z0arsMS6Yp5LobkY" rel="noopener noreferrer" target="_blank">Watch Flaw 2 demonstration ↗</a></div></article>
 <!-- FLAW 3: ZAHIRAH -->
-<article class="detail-card" id="flaw-upload">
-<div class="detail-heading">
+<article class="detail-card" id="flaw-upload"><div class="detail-heading">
 <span>03</span>
 <div>
 <p class="owner">ZAHIRAH · MEMBER 3</p>
 <h3>Insecure File Upload &amp; Path Traversal</h3>
 </div>
-</div>
-<p class="detail-desc">
+</div><p class="detail-desc">
 <b>What is the flaw?</b> Insecure File Upload occurs when an application
             accepts uploaded files without verifying their extension or actual binary
             content, allowing attackers to upload executable scripts such as
@@ -735,18 +571,7 @@ session.setMaxInactiveInterval(900);</code></pre>
             which saves files directly inside Apache Tomcat's public
             <code>/uploads/</code> directory using the unvalidated filename from the
             request.
-          </p>
-<h4>HOW THE VULNERABILITY OCCURS</h4>
-<ol>
-<li>The attacker prepares a malicious JSP web shell (<code>shell.jsp</code>) containing OS command execution code.</li>
-<li>The attacker sends a <code>POST /uploadAssignment</code> request with the malicious file attached.</li>
-<li>The servlet skips file extension and binary magic-byte validation, accepting the executable script.</li>
-<li>The servlet resolves the destination using <code>getServletContext().getRealPath("")</code> and saves the file inside the public web root.</li>
-<li>The attacker accesses <code>/uploads/shell.jsp?cmd=whoami</code> directly via a web browser.</li>
-<li>Tomcat compiles and executes the JSP file, granting the attacker Remote Code Execution (RCE) on the server.</li>
-</ol>
-<h4>CODE COMPARISON</h4>
-<div class="code-grid">
+          </p><p class="code-selection-note">The excerpts below show the relevant vulnerable code and the corresponding code changes made for this flaw.</p><h4>CODE COMPARISON</h4><div class="code-grid">
 <div>
 <h4>BEFORE · VULNERABLE CODE</h4>
 <pre><code>// Vulnerable: trusts the uploaded filename
@@ -779,84 +604,15 @@ filePart.write(SECURE_UPLOAD_DIR + File.separator + safeFileName);</code></pre>
                 UUID renaming, and externalized storage outside Tomcat.
               </p>
 </div>
-</div>
-<h4>SECURITY IMPACTS</h4>
-<ol>
-<li>
-<b>Remote Code Execution (RCE):</b>
-              Attackers can execute arbitrary OS commands on the EduCampus
-              server through an uploaded <code>.jsp</code> web shell.
-            </li>
-<li>
-<b>Unauthorised File Overwrite:</b>
-              Path traversal payloads can overwrite existing student
-              submissions or critical configuration files.
-            </li>
-<li>
-<b>Full System Compromise:</b>
-              Server-level access allows attackers to extract database
-              credentials and alter academic grade records.
-            </li>
-</ol>
-<h4>MITIGATION</h4>
-<ul>
-<li>
-<b>Enforce an extension allow-list:</b>
-              Restrict uploads strictly to <code>.pdf</code> and
-              <code>.docx</code> formats and cap file size at 5 MB.
-            </li>
-<li>
-<b>Validate binary magic bytes:</b>
-              Inspect the first 4 bytes (<code>%PDF</code> for PDF and
-              <code>PK..</code> for DOCX) to block renamed scripts.
-            </li>
-<li>
-<b>Randomise filenames with UUID:</b>
-              Discard the user's filename completely and assign a
-              <code>UUID.randomUUID()</code> name to eliminate path traversal.
-            </li>
-<li>
-<b>Isolate storage outside web root:</b>
-              Save uploaded files in an external directory outside
-              <code>webapps</code> so they cannot be invoked via URL.
-            </li>
-</ul>
-<h4>TESTING EVIDENCE TO CAPTURE</h4>
-<ol>
-<li>
-              Attempt to upload <code>shell.jsp</code> or a renamed
-              <code>shell.pdf</code> and verify that the server returns
-              <code>HTTP 400 Bad Request</code>.
-            </li>
-<li>
-              Upload a valid <code>.pdf</code> assignment and confirm the
-              confirmation message appears.
-            </li>
-<li>
-              Inspect the <code>EduCampus_Secure_Uploads</code> folder outside
-              Tomcat to confirm the file is stored under a randomized UUID name.
-            </li>
-</ol>
-<p class="mitigation">
-<b>Implementation note:</b> Mapped to OWASP Top 10 A01:2021
-            (Broken Access Control) and A04:2021 (Insecure Design), as well
-            as the Input Validation and Representation kingdom.
-          </p>
-<div class="evidence">
-<b>Video demonstration</b>
-<a class="placeholder-link" href="#">Add video URL</a>
-</div>
-</article>
+</div></article>
 <!-- FLAW 4: ZAHIRAH -->
-<article class="detail-card" id="flaw-errors">
-<div class="detail-heading">
+<article class="detail-card" id="flaw-errors"><div class="detail-heading">
 <span>04</span>
 <div>
 <p class="owner">ZAHIRAH · MEMBER 3</p>
 <h3>Stack Trace Exposure &amp; Log Forging</h3>
 </div>
-</div>
-<p class="detail-desc">
+</div><p class="detail-desc">
 <b>What is the flaw?</b> Stack Trace Exposure occurs when unhandled
             exceptions dump raw internal Java error traces directly into the HTTP
             response, exposing class names, file paths, and framework versions.
@@ -868,23 +624,7 @@ filePart.write(SECURE_UPLOAD_DIR + File.separator + safeFileName);</code></pre>
             <code>GradeUpdateServlet.java</code> (<code>/updateGrade</code>),
             where exceptions trigger <code>e.printStackTrace(out)</code> and
             request parameters are logged without sanitisation.
-          </p>
-<h4>HOW THE VULNERABILITY OCCURS</h4>
-<p><b>A. Stack Trace Exposure</b></p>
-<ol>
-<li>The attacker sends a <code>POST /updateGrade</code> request with a non-numeric value such as <code>grade=INVALID</code>.</li>
-<li><code>Double.parseDouble(gradeStr)</code> throws an unhandled <code>NumberFormatException</code>.</li>
-<li>The <code>catch (Exception e)</code> block invokes <code>e.printStackTrace(out)</code> directly to the HTTP response writer.</li>
-<li>The browser displays the complete internal Java stack trace to the attacker.</li>
-</ol>
-<p><b>B. CRLF Log Forging</b></p>
-<ol>
-<li>The attacker submits URL-encoded newline characters (<code>%0d%0a</code>) inside the <code>remarks</code> parameter.</li>
-<li><code>GradeUpdateServlet</code> concatenates the unsanitised input directly into <code>LOGGER.info(...)</code>.</li>
-<li>The newline characters split a single audit record into two separate log lines, fabricating a fake administrator entry.</li>
-</ol>
-<h4>CODE COMPARISON</h4>
-<div class="code-grid">
+          </p><p class="code-selection-note">The excerpts below show the relevant vulnerable code and the corresponding code changes made for this flaw.</p><h4>CODE COMPARISON</h4><div class="code-grid">
 <div>
 <h4>BEFORE · VULNERABLE CODE</h4>
 <pre><code>// Vulnerable: raw user input is written to logs
@@ -914,90 +654,23 @@ response.sendError(500, "An internal error occurred.");</code></pre>
                 server exceptions to a generic error page.
               </p>
 </div>
-</div>
-<h4>CUSTOM ERROR PAGE CONFIGURATION · WEB.XML</h4>
-<pre><code>&lt;error-page&gt;
+</div><h4>CUSTOM ERROR PAGE CONFIGURATION · WEB.XML</h4><pre><code>&lt;error-page&gt;
     &lt;error-code&gt;500&lt;/error-code&gt;
     &lt;location&gt;/error-500.html&lt;/location&gt;
-&lt;/error-page&gt;</code></pre>
-<h4>SECURITY IMPACTS</h4>
-<ol>
-<li>
-<b>Information Disclosure:</b>
-              Exposed stack traces leak internal class structure, file paths,
-              and database details that aid targeted reconnaissance.
-            </li>
-<li>
-<b>Compromised Audit Integrity (Repudiation):</b>
-              Attackers can forge fake approval logs to conceal unauthorised
-              grade changes or frame legitimate lecturers.
-            </li>
-<li>
-<b>Log Monitoring Disruption:</b>
-              Injected line breaks corrupt automated log parsing and alerting
-              pipelines.
-            </li>
-</ol>
-<h4>MITIGATION</h4>
-<ul>
-<li>
-<b>Suppress client-side stack traces:</b>
-              Remove <code>e.printStackTrace(out)</code> and return generic
-              HTTP error responses via <code>response.sendError()</code>.
-            </li>
-<li>
-<b>Configure custom error pages in <code>web.xml</code>:</b>
-              Route HTTP 500 and uncaught <code>Throwable</code> errors to a
-              static <code>error-500.html</code> page while keeping full
-              diagnostics inside private server logs.
-            </li>
-<li>
-<b>Sanitise log inputs against CRLF injection:</b>
-              Pass all user-supplied strings through <code>sanitizeLog()</code>
-              to replace <code>\r</code> and <code>\n</code> with underscores.
-            </li>
-</ul>
-<h4>TESTING EVIDENCE TO CAPTURE</h4>
-<ol>
-<li>
-              Submit <code>grade=INVALID</code> to <code>/updateGrade</code>
-              and verify that a clean generic error response is returned
-              instead of a Java stack trace.
-            </li>
-<li>
-              Submit <code>remarks=Passed%0d%0aINFO:%20Admin%20verified</code>
-              and verify in the Tomcat console that the newline is replaced
-              with underscores on a single log line.
-            </li>
-</ol>
-<p class="mitigation">
-<b>Implementation note:</b> Mapped to OWASP Top 10 A05:2021
-            (Security Misconfiguration) and A09:2021 (Security Logging and
-            Monitoring Failures), as well as the Errors and Input Validation
-            kingdoms.
-          </p>
-<div class="evidence">
-<b>Video demonstration</b>
-<a class="placeholder-link" href="#">Add video URL</a>
-</div>
-</article>
+&lt;/error-page&gt;</code></pre></article>
 <!-- FLAW 5 -->
-<article class="detail-card" id="flaw-sqli">
-<div class="detail-heading">
+<article class="detail-card" id="flaw-sqli"><div class="detail-heading">
 <span>05</span>
 <div>
 <p class="owner">ATHIERAH · MEMBER 2</p>
 <h3>SQL Injection</h3>
 </div>
-</div>
-<p class="detail-desc">
+</div><p class="detail-desc">
             SQL Injection occurs when untrusted input is concatenated directly into an SQL
             statement. In EduCampus, the <code>course_id</code> parameter in the Grade
             Analytics module (<code>/analytics/grades</code>) could be manipulated to
             retrieve grade records beyond the intended course.
-          </p>
-<h4>SIMPLIFIED CODE COMPARISON · ANALYTICSSERVLET.JAVA</h4>
-<div class="code-grid">
+          </p><p class="code-selection-note">The excerpts below show the relevant vulnerable code and the corresponding code changes made for this flaw.</p><h4>SIMPLIFIED CODE COMPARISON · ANALYTICSSERVLET.JAVA</h4><div class="code-grid">
 <div>
 <h4>BEFORE · VULNERABLE</h4>
 <pre><code>String courseId = req.getParameter("course_id");
@@ -1025,57 +698,21 @@ ps.setInt(1, Integer.parseInt(courseId));
 ResultSet rs = ps.executeQuery();</code></pre>
 <p class="code-note">Validation checks the input format, while the parameterised query keeps data separate from SQL commands.</p>
 </div>
-</div>
-<h4>POTENTIAL IMPACTS</h4>
-<ul>
-<li>Unauthorised disclosure of student grades and academic records from other courses.</li>
-<li>Exposure of confidential student information and privacy violations.</li>
-<li>Possible modification or deletion of database records if the database connection permits it.</li>
-<li>Loss of integrity and reliability of academic records.</li>
-</ul>
-<p class="mitigation">
-<b>Mitigation:</b> Validate <code>course_id</code> against the expected numeric
-            format and use <code>PreparedStatement</code> with parameter binding. Enforce
-            authentication and authorisation so users can access only permitted academic
-            records, and return generic error messages without exposing database details.
-          </p>
-<h4>SECURITY IMPROVEMENTS</h4>
-<ul>
-<li>Accept only numeric <code>course_id</code> values in the expected format.</li>
-<li>Use <code>PreparedStatement</code> instead of <code>Statement</code>.</li>
-<li>Bind the validated course ID with <code>setInt()</code> so input is treated as data, not SQL commands.</li>
-<li>Keep authentication and authorisation checks in place and use generic error responses.</li>
-</ul>
-<div class="evidence">
-<b>Video demonstration</b>
-<a class="placeholder-link" href="#">Add video URL</a>
-</div>
-</article>
+</div></article>
 <!-- FLAW 6 -->
-<article class="detail-card" id="flaw-db">
-<div class="detail-heading">
+<article class="detail-card" id="flaw-db"><div class="detail-heading">
 <span>06</span>
 <div>
 <p class="owner">AMELIA · MEMBER 4</p>
 <h3>Hardcoded Database Credentials</h3>
 </div>
-</div>
-<p class="detail-desc">
+</div><p class="detail-desc">
             This vulnerability occurs when database usernames and passwords are
             written directly in the application's source code. In EduCampus,
             the credentials are stored in <code>DBConnector.java</code>. Anyone
             who obtains the source or compiled class may be able to discover
             these values and use them to access the database.
-          </p>
-<h4>HOW THE VULNERABILITY OCCURS</h4>
-<p>
-            If an attacker obtains <code>DBConnector.class</code>, readable
-            strings may be inspected using the command below. This may reveal
-            credentials if they are stored as plain text.
-          </p>
-<pre><code>strings DBConnector.class</code></pre>
-<h4>SIMPLIFIED CODE COMPARISON · DBCONNECTOR.JAVA</h4>
-<div class="code-grid">
+          </p><p class="code-selection-note">The excerpts below show the relevant vulnerable code and the corresponding code changes made for this flaw.</p><h4>SIMPLIFIED CODE COMPARISON · DBCONNECTOR.JAVA</h4><div class="code-grid">
 <div>
 <h4>BEFORE · VULNERABLE</h4>
 <pre><code>public class DBConnector {
@@ -1094,31 +731,7 @@ ResultSet rs = ps.executeQuery();</code></pre>
 }</code></pre>
 <p class="code-note">The application retrieves credentials from environment variables instead of storing them in the source code.</p>
 </div>
-</div>
-<h4>POTENTIAL IMPACTS</h4>
-<ul>
-<li>Unauthorised access to the database.</li>
-<li>Exposure of confidential student information and academic records.</li>
-<li>Unauthorised modification or deletion of database records.</li>
-<li>Wider compromise of the EduCampus system if privileged credentials are exposed.</li>
-</ul>
-<p class="mitigation">
-<b>Mitigation:</b> Retrieve database credentials from environment variables
-            instead of writing them directly in Java source code. If credentials have
-            already been exposed, replace them immediately.
-          </p>
-<h4>SECURITY IMPROVEMENTS</h4>
-<ul>
-<li>Store database usernames and passwords in environment variables such as <code>DB_USERNAME</code> and <code>DB_PASSWORD</code>.</li>
-<li>Do not upload credentials or secret-containing <code>.env</code> files to GitHub.</li>
-<li>Restrict access to database credentials to authorised users and applications.</li>
-<li>Change or rotate any credentials that may already have been exposed.</li>
-</ul>
-<div class="evidence">
-<b>Video demonstration</b>
-<a class="placeholder-link" href="#">Add video URL</a>
-</div>
-</article>
+</div></article>
 </div>
 </section>
 <!-- ================= TESTING ================= -->
@@ -1263,56 +876,7 @@ ResultSet rs = ps.executeQuery();</code></pre>
 </div>
 </section>
 <!-- ================= REFLECTION ================= -->
-<section class="section reflection-section" id="reflection">
-<div class="section-heading">
-<p class="eyebrow">08 / REFLECTION &amp; LEARNING JOURNEY</p>
-<h2>What we learned along the way.</h2>
-<p>
-          Reflect on the group's experience, challenges
-          and lessons learned throughout the project.
-        </p>
-</div>
-<div class="reflection-grid">
-<article>
-<h3>Our Learning Journey</h3>
-<p>
-            Describe how the group identified vulnerabilities,
-            investigated affected components, implemented
-            mitigations and tested the updated application.
-          </p>
-</article>
-<article>
-<h3>Challenges &amp; Solutions</h3>
-<p>
-            Describe actual challenges encountered during coding,
-            integration, testing or collaboration, and how
-            the group addressed them.
-          </p>
-</article>
-<article>
-<h3>Individual Reflections</h3>
-<p>
-<b>Zahirah (Member 3):</b> Refactoring the file upload and error-handling
-            modules reinforced that client-supplied filenames and raw exception outputs
-            must never be trusted. Implementing magic-byte validation, UUID storage
-            isolation, and CRLF log sanitisation showed how defense-in-depth protects
-            both the server filesystem and audit trail integrity.
-          </p>
-<p>
-<b>Auni (Member 1):</b> Working on the system architecture, DFDs and
-            STRIDE threat analysis helped me understand how information moves
-            between users, application processes and internal data stores, and
-            how trust boundaries help identify potential security risks. Studying
-            Session Fixation and missing session timeouts also highlighted the
-            importance of regenerating session IDs after authentication and
-            expiring inactive sessions to reduce the risk of unauthorised access.
-          </p>
-<p>
-<b>Athierah (Member 2) Through these tasks, I gained a better understanding of how Stored Cross-Site Scripting (XSS) and SQL Injection can compromise web application security. I learned that Stored XSS occurs when malicious scripts are stored in a database and executed when other users access the affected content, particularly when untrusted input is displayed without proper output encoding. I also understood how SQL Injection occurs when user input is directly concatenated into SQL queries, allowing attackers to manipulate database queries and potentially access unauthorised information. These tasks provided me with practical knowledge of using OWASP Java Encoder to prevent malicious scripts from executing, as well as input validation and PreparedStatement to prevent SQL Injection. Overall, these experiences strengthened my understanding of secure coding practices, database security and the importance of handling user input safely.
-          </p>
-</article>
-</div>
-</section>
+
 <!-- ================= CONCLUSION ================= -->
 <section class="section conclusion" id="references">
 <p class="eyebrow">09 / CONCLUSION &amp; REFERENCES</p>
