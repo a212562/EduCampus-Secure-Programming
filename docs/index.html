@@ -682,10 +682,8 @@
         <!-- FLAW 1 -->
 
         <article class="detail-card" id="flaw-xss">
-
           <div class="detail-heading">
             <span>01</span>
-
             <div>
               <p class="owner">ATHIERAH · MEMBER 2</p>
               <h3>Stored Cross-Site Scripting (XSS)</h3>
@@ -693,45 +691,46 @@
           </div>
 
           <p class="detail-desc">
-            Untrusted forum content may be stored and later
-            rendered without proper output encoding. This can
-            allow injected scripts to execute in another user's
-            browser.
+            Stored XSS occurs when user-submitted content is saved and later displayed
+            without proper output encoding. In EduCampus, a malicious forum comment
+            submitted through <code>/forum/post</code> may execute in another user's
+            browser when the post is viewed.
           </p>
 
+          <h4>SIMPLIFIED CODE COMPARISON · FORUMSERVLET.JAVA</h4>
           <div class="code-grid">
-
             <div>
-              <h4>BEFORE · VULNERABLE CODE</h4>
-
-              <pre><code>// Insert the original vulnerable
-// ForumServlet code here.</code></pre>
+              <h4>BEFORE · VULNERABLE</h4>
+              <pre><code>// Stored comment is printed as HTML
+out.println("&lt;p&gt;" + content + "&lt;/p&gt;");</code></pre>
+              <p class="code-note">Untrusted forum content is inserted into the page without encoding.</p>
             </div>
-
             <div>
-              <h4>AFTER · SECURE CODE</h4>
+              <h4>AFTER · SECURE</h4>
+              <pre><code>import org.owasp.encoder.Encode;
 
-              <pre><code>// Insert the corrected code here.
-// Include safe output encoding
-// and appropriate input validation.</code></pre>
+// Encode before displaying in HTML
+String safeContent = Encode.forHtml(content);
+out.println("&lt;p&gt;" + safeContent + "&lt;/p&gt;");</code></pre>
+              <p class="code-note">HTML output encoding ensures submitted scripts are displayed as text rather than executed.</p>
             </div>
-
           </div>
 
           <p class="mitigation">
-            <b>Mitigation:</b> Document the actual validation
-            and output-encoding measures implemented by the group.
+            <b>Mitigation:</b> Use OWASP Java Encoder's <code>Encode.forHtml()</code>
+            whenever user-generated content is displayed. Validate comments and enforce
+            reasonable length limits as additional safeguards. Input validation alone does
+            not replace context-appropriate output encoding.
           </p>
 
           <div class="evidence">
             <b>Video demonstration</b>
             <a href="#" class="placeholder-link">Add video URL</a>
           </div>
-
         </article>
 
 
-        <!-- FLAW 2: AUNI -->
+                <!-- FLAW 2: AUNI -->
 
         <article class="detail-card" id="flaw-session">
 
@@ -1723,10 +1722,8 @@ public class GradeUpdateServlet extends HttpServlet {
         <!-- FLAW 5 -->
 
         <article class="detail-card" id="flaw-sqli">
-
           <div class="detail-heading">
             <span>05</span>
-
             <div>
               <p class="owner">ATHIERAH · MEMBER 2</p>
               <h3>SQL Injection</h3>
@@ -1734,49 +1731,62 @@ public class GradeUpdateServlet extends HttpServlet {
           </div>
 
           <p class="detail-desc">
-            SQL Injection occurs when untrusted request parameters
-            alter the intended database query. This may happen
-            when user input is concatenated directly into SQL
-            statements.
+            SQL Injection occurs when untrusted input is concatenated directly into an SQL
+            statement. In EduCampus, the <code>course_id</code> parameter in the Grade
+            Analytics module (<code>/analytics/grades</code>) could be manipulated to
+            retrieve grade records beyond the intended course.
           </p>
 
+          <h4>SIMPLIFIED CODE COMPARISON · ANALYTICSSERVLET.JAVA</h4>
           <div class="code-grid">
-
             <div>
-              <h4>BEFORE · VULNERABLE CODE</h4>
-              <pre><code>// Insert the original vulnerable
-// AnalyticsServlet query here.</code></pre>
-            </div>
+              <h4>BEFORE · VULNERABLE</h4>
+              <pre><code>String courseId = req.getParameter("course_id");
 
+// User input is concatenated into SQL
+String sql = "SELECT * FROM grades WHERE course = "
+             + courseId;
+Statement st = conn.createStatement();
+ResultSet rs = st.executeQuery(sql);</code></pre>
+              <p class="code-note">The input can change the structure or meaning of the SQL query.</p>
+            </div>
             <div>
-              <h4>AFTER · SECURE CODE</h4>
-              <pre><code>// Insert the secure query here.
-// Demonstrate PreparedStatement
-// and parameter binding.</code></pre>
-            </div>
+              <h4>AFTER · SECURE</h4>
+              <pre><code>String courseId = req.getParameter("course_id");
 
+// Validate the expected numeric format
+if (courseId == null || !courseId.matches("\\d{1,9}")) {
+    resp.sendError(400, "Invalid course ID.");
+    return;
+}
+
+String sql = "SELECT * FROM grades WHERE course = ?";
+PreparedStatement ps = conn.prepareStatement(sql);
+ps.setInt(1, Integer.parseInt(courseId));
+ResultSet rs = ps.executeQuery();</code></pre>
+              <p class="code-note">Validation checks the input format, while the parameterised query keeps data separate from SQL commands.</p>
+            </div>
           </div>
 
           <p class="mitigation">
-            <b>Mitigation:</b> Explain parameterised queries
-            and appropriate input validation.
+            <b>Mitigation:</b> Validate <code>course_id</code> against the expected numeric
+            format and use <code>PreparedStatement</code> with parameter binding. Also
+            enforce authentication and authorisation so users can access only permitted
+            academic records, and return generic error messages.
           </p>
 
           <div class="evidence">
             <b>Video demonstration</b>
             <a href="#" class="placeholder-link">Add video URL</a>
           </div>
-
         </article>
 
 
-        <!-- FLAW 6 -->
+                <!-- FLAW 6 -->
 
         <article class="detail-card" id="flaw-db">
-
           <div class="detail-heading">
             <span>06</span>
-
             <div>
               <p class="owner">AMELIA · MEMBER 4</p>
               <h3>Hardcoded Database Credentials</h3>
@@ -1784,39 +1794,62 @@ public class GradeUpdateServlet extends HttpServlet {
           </div>
 
           <p class="detail-desc">
-            Embedding database usernames or passwords directly
-            in source code risks exposing credentials through
-            source control or code distribution.
+            This vulnerability occurs when database usernames and passwords are
+            written directly in the application's source code. In EduCampus,
+            the credentials are stored in <code>DBConnector.java</code>. Anyone
+            who obtains the source or compiled class may be able to discover
+            these values and use them to access the database.
           </p>
 
+          <h4>HOW THE VULNERABILITY OCCURS</h4>
+          <p>
+            If an attacker obtains <code>DBConnector.class</code>, readable
+            strings may be inspected using the command below. This may reveal
+            credentials if they are stored as plain text.
+          </p>
+          <pre><code>strings DBConnector.class</code></pre>
+
+          <h4>SIMPLIFIED CODE COMPARISON · DBCONNECTOR.JAVA</h4>
           <div class="code-grid">
-
             <div>
-              <h4>BEFORE · VULNERABLE CODE</h4>
-              <pre><code>// Insert a sanitised example of
-// the original hardcoded credential.
-// Never publish a real password.</code></pre>
+              <h4>BEFORE · VULNERABLE</h4>
+              <pre><code>public class DBConnector {
+    private String username = "admin";
+    private String password = "[hardcoded password]";
+}</code></pre>
+              <p class="code-note">Credentials are embedded directly in the Java source code and may be exposed if the code is accessed.</p>
             </div>
-
             <div>
-              <h4>AFTER · SECURE CODE</h4>
-              <pre><code>// Insert the secure DBConnector code.
-// Load credentials using environment
-// variables instead of source code.</code></pre>
+              <h4>AFTER · SECURE</h4>
+              <pre><code>public class DBConnector {
+    private String username =
+        System.getenv("DB_USERNAME");
+    private String password =
+        System.getenv("DB_PASSWORD");
+}</code></pre>
+              <p class="code-note">The application retrieves credentials from environment variables instead of storing them in the source code.</p>
             </div>
-
           </div>
 
+          <h4>POTENTIAL IMPACTS</h4>
+          <ul>
+            <li>Unauthorised access to the database.</li>
+            <li>Exposure of confidential student information and academic records.</li>
+            <li>Unauthorised modification or deletion of database records.</li>
+            <li>Wider compromise of the EduCampus system if privileged credentials are exposed.</li>
+          </ul>
+
           <p class="mitigation">
-            <b>Mitigation:</b> Explain how database credentials
-            are supplied through environment variables.
+            <b>Mitigation:</b> Store credentials in environment variables, do not
+            upload credentials or secret-containing <code>.env</code> files to
+            GitHub, restrict access to authorised users and applications, and
+            change any credentials that may already have been exposed.
           </p>
 
           <div class="evidence">
             <b>Video demonstration</b>
             <a href="#" class="placeholder-link">Add video URL</a>
           </div>
-
         </article>
 
       </div>
@@ -2062,6 +2095,22 @@ public class GradeUpdateServlet extends HttpServlet {
             importance of regenerating session IDs after authentication and
             expiring inactive sessions to reduce the risk of unauthorised access.
           </p>
+          <p>
+            <b>Athierah (Member 2) – Through stored XSS, I gained
+            a better understanding of Stored Cross-Site Scripting (XSS) and how it can
+            affect users when applications display untrusted input without proper output
+            encoding. I learned how malicious scripts can be stored in a database and
+            executed when other users access the forum. This task also helped me understand
+            the importance of using OWASP Java Encoder to prevent malicious scripts from
+            executing. Overall, I improved my knowledge of web application security and
+            secure coding practices. For SQL injection, I learned
+            how SQL Injection occurs when user input is directly concatenated into SQL
+            queries. I understood how attackers can manipulate database queries to access
+            unauthorised information. By working on this vulnerability, I gained practical
+            knowledge of using input validation and <code>PreparedStatement</code> to
+            prevent SQL Injection. This experience improved my understanding of database
+            security and the importance of handling user input safely.
+          </p>
         </article>
 
       </div>
@@ -2086,40 +2135,18 @@ public class GradeUpdateServlet extends HttpServlet {
       </p>
 
       <h3>References</h3>
-
       <ol>
-
-        <li>
-          OWASP Foundation.
-          <a href="https://owasp.org/" target="_blank" rel="noopener">
-            OWASP – Open Worldwide Application Security Project
-          </a>.
-        </li>
-
-        <li>
-          OWASP Cheat Sheet Series.
-          <a href="https://cheatsheetseries.owasp.org/"
-            target="_blank" rel="noopener">
-            Cheat Sheet Series
-          </a>.
-        </li>
-
-        <li>
-          MITRE.
-          <a href="https://cwe.mitre.org/data/definitions/384.html"
-            target="_blank" rel="noopener">
-            CWE-384: Session Fixation
-          </a>.
-        </li>
-
-        <li>
-          OWASP Foundation.
-          <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
-            target="_blank" rel="noopener">
-            Session Management Cheat Sheet
-          </a>.
-        </li>
-
+        <li>OWASP Foundation. (2021). <i>OWASP Top 10: 2021</i>. <a href="https://owasp.org/Top10/" target="_blank" rel="noopener">https://owasp.org/Top10/</a></li>
+        <li>OWASP Foundation. (2021). <i>Cross Site Scripting Prevention Cheat Sheet</i>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+        <li>OWASP Foundation. (2024). <i>Error Handling Cheat Sheet</i>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+        <li>OWASP Foundation. (2024). <i>File Upload Cheat Sheet</i>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+        <li>OWASP Foundation. (2024). <i>Logging Cheat Sheet</i>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+        <li>OWASP Foundation. (n.d.). <i>SQL Injection Prevention Cheat Sheet</i>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></li>
+        <li>OWASP Foundation. (n.d.). <i>OWASP Java Encoder</i>. <a href="https://owasp.org/www-project-java-encoder/" target="_blank" rel="noopener">OWASP Java Encoder Project</a></li>
+        <li>Tsipenyuk, K., Chess, B., &amp; McGraw, G. (2005). Seven pernicious kingdoms: A taxonomy of software security errors. <i>IEEE Security &amp; Privacy, 3</i>(6), 81–84. <a href="https://doi.org/10.1109/MSP.2005.159" target="_blank" rel="noopener">https://doi.org/10.1109/MSP.2005.159</a></li>
+        <li>MITRE. (n.d.). <i>CWE-384: Session Fixation</i>. <a href="https://cwe.mitre.org/data/definitions/384.html" target="_blank" rel="noopener">MITRE CWE</a></li>
+        <li>Eclipse Foundation. (2019). <i>Jakarta Servlet 4.0 Specification</i>. <a href="https://jakarta.ee/specifications/servlet/4.0/" target="_blank" rel="noopener">Jakarta EE Specifications</a></li>
+        <li>National Institute of Standards and Technology. (2025). <i>Digital Identity Guidelines: Authentication and Authenticator Management (NIST SP 800-63B-4)</i>. <a href="https://doi.org/10.6028/NIST.SP.800-63b-4" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.SP.800-63b-4</a></li>
       </ol>
 
     </section>
