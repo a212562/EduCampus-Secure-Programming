@@ -1,6 +1,5 @@
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Paths;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
@@ -19,7 +18,7 @@ public class AssignmentUploadServlet extends HttpServlet {
 
         Part filePart = request.getPart("assignmentFile");
         // FLAW 3A: Trusts raw client-supplied filename (enables path traversal like ../../shell.jsp)
-        String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+        String fileName = filePart.getSubmittedFileName();
 
         // FLAW 3B: Saves directly inside the public web root (/uploads/)
         String uploadPath = getServletContext().getRealPath("") + File.separator + "uploads";
