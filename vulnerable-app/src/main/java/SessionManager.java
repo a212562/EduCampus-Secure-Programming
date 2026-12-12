@@ -1,3 +1,10 @@
+
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -5,65 +12,90 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import java.io.IOException;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.Statement;
-
 @WebServlet("/login")
 public class SessionManager extends HttpServlet {
 
+    private static final long serialVersionUID = 1L;
+
+    @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
             throws ServletException, IOException {
 
+        request.setCharacterEncoding("UTF-8");
+
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
-        // Authenticate user
-        if (authenticate(username, password)) {
+        if (username == null || password == null ||
+                username.trim().isEmpty() || password.isEmpty()) {
 
-            // VULNERABILITY 1:
-            // Reuses the existing session ID without regenerating it
-            HttpSession session = request.getSession();
-
-            session.setAttribute("authenticatedUser", username);
-
-            // VULNERABILITY 2:
-            // Disables the session idle timeout
-            session.setMaxInactiveInterval(-1);
-
-            response.getWriter().println("Login successful!");
-
-        } else {
             response.sendError(
-                HttpServletResponse.SC_UNAUTHORIZED,
-                "Invalid username or password"
+                HttpServletResponse.SC_BAD_REQUEST,
+                "Username and password are required."
+            );
+            return;
+        }
+
+        try {
+            if (authenticate(username.trim(), password)) {
+
+                // FLAW 2A: Session Fixation
+                // Reuses the existing session without regenerating its ID.
+                HttpSession session = request.getSession();
+
+                session.setAttribute("authenticatedUser", username.trim());
+
+                // FLAW 2B: Session timeout disabled
+                session.setMaxInactiveInterval(-1);
+
+                response.sendRedirect(
+                    request.getContextPath() + "/dashboard.jsp"
+                );
+
+            } else {
+                response.sendError(
+                    HttpServletResponse.SC_UNAUTHORIZED,
+                    "Invalid username or password."
+                );
+            }
+
+        } catch (SQLException e) {
+            getServletContext().log("Database login error", e);
+
+            response.sendError(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                "Unable to process login."
             );
         }
     }
 
-    // Database authentication for vulnerable application
-    private boolean authenticate(String username, String password) {
+    private boolean authenticate(String username, String password)
+            throws SQLException {
 
-        if (username == null || password == null) {
-            return false;
+        String sql = "SELECT username FROM users " +
+                     "WHERE username = ? AND password = ?";
+
+        try (Connection conn = DBConnector.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, username);
+            ps.setString(2, password);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    public static String getUsername(HttpServletRequest request) {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null) {
+            return null;
         }
 
-        // Intentionally vulnerable SQL query for demonstration
-        String sql = "SELECT * FROM users WHERE username = '"
-                     + username + "' AND password = '"
-                     + password + "'";
-
-        try (Connection connection = DBConnector.getConnection();
-             Statement statement = connection.createStatement();
-             ResultSet result = statement.executeQuery(sql)) {
-
-            return result.next();
-
-        } catch (Exception e) {
-            getServletContext().log("Authentication error", e);
-            return false;
-        }
+        return (String) session.getAttribute("authenticatedUser");
     }
 }
