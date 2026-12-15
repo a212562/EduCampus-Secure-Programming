@@ -41,8 +41,8 @@
 <a href="#team">Our Team</a>
 <a href="#analysis">Analysis</a>
 <a href="#vulnerabilities">Vulnerabilities</a>
-<a href="#project-resources">Project Resources</a>
-<a href="#resources">Learning Resources</a>
+<a href="#testing">Testing</a>
+<a href="#team">Team &amp; Reflections</a>
 </nav>
 </header>
 <main>
@@ -381,6 +381,9 @@
             injected scripts to execute.
           </p>
 <a href="#flaw-xss">View details ↗</a>
+<a href="https://youtu.be/bKaGVPREVtg?si=veabBNxHsS03DO3D" 
+   target="_blank"
+   rel="noopener noreferrer">Watch Demo ▶</a>
 </article>
 <article class="flaw-card" data-owner="auni">
 <div class="flaw-top">
@@ -395,6 +398,9 @@
             or remain active for too long.
           </p>
 <a href="#flaw-session">View details ↗</a>
+<a href="https://youtu.be/cpyUAX5p61g?si=z0arsMS6Yp5LobkY" 
+   target="_blank"
+   rel="noopener noreferrer">Watch Demo ▶</a>
 </article>
 <article class="flaw-card" data-owner="zahirah">
 <div class="flaw-top">
@@ -408,6 +414,9 @@
             paths may expose unintended file locations.
           </p>
 <a href="#flaw-upload">View details ↗</a>
+<a href="https://youtu.be/IhO5wBVcKRQ?si=SAmFFyDjDm49_BzN" 
+   target="_blank"
+   rel="noopener noreferrer">Watch Demo ▶</a>
 </article>
 <article class="flaw-card" data-owner="zahirah">
 <div class="flaw-top">
@@ -421,6 +430,9 @@
             may disclose implementation information.
           </p>
 <a href="#flaw-errors">View details ↗</a>
+<a href="https://youtu.be/VqxlT8GuRZw?si=I19Et1hFKu4d9-Q7" 
+   target="_blank"
+   rel="noopener noreferrer">Watch Demo ▶</a>        
 </article>
 <article class="flaw-card" data-owner="athierah">
 <div class="flaw-top">
@@ -491,7 +503,7 @@ out.println("&lt;p&gt;&lt;b&gt;" + safeAuthor + "&lt;/b&gt;&lt;/p&gt;");
 out.println("&lt;p&gt;" + safeContent + "&lt;/p&gt;");</code></pre>
 <p class="code-note">HTML output encoding ensures submitted scripts are displayed as text rather than executed.</p>
 </div>
-</div><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/bKaGVPREVtg?si=veabBNxHsS03DO3D" rel="noopener noreferrer" target="_blank">Watch Flaw 1 demonstration ↗</a></div></article>
+</div></article>
 <!-- FLAW 2: AUNI -->
 <article class="detail-card" id="flaw-session"><div class="detail-heading">
 <span>02</span>
@@ -603,7 +615,7 @@ filePart.write(SECURE_UPLOAD_DIR + File.separator + safeFileName);</code></pre>
                 UUID renaming, and externalized storage outside Tomcat.
               </p>
 </div>
-</div><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/IhO5wBVcKRQ?si=SAmFFyDjDm49_BzN" rel="noopener noreferrer" target="_blank">Watch Flaw 3 demonstration ↗</a></div></article>
+</div></article>
 <!-- FLAW 4: ZAHIRAH -->
 <article class="detail-card" id="flaw-errors"><div class="detail-heading">
 <span>04</span>
@@ -656,7 +668,7 @@ response.sendError(500, "An internal error occurred.");</code></pre>
 </div><h4>CUSTOM ERROR PAGE CONFIGURATION · WEB.XML</h4><pre><code>&lt;error-page&gt;
     &lt;error-code&gt;500&lt;/error-code&gt;
     &lt;location&gt;/error-500.html&lt;/location&gt;
-&lt;/error-page&gt;</code></pre><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/VqxlT8GuRZw?si=I19Et1hFKu4d9-Q7" rel="noopener noreferrer" target="_blank">Watch Flaw 4 demonstration ↗</a></div></article>
+&lt;/error-page&gt;</code></pre></article>
 <!-- FLAW 5 -->
 <article class="detail-card" id="flaw-sqli"><div class="detail-heading">
 <span>05</span>
@@ -697,7 +709,7 @@ ps.setInt(1, Integer.parseInt(courseId));
 ResultSet rs = ps.executeQuery();</code></pre>
 <p class="code-note">Validation checks the input format, while the parameterised query keeps data separate from SQL commands.</p>
 </div>
-</div></article>
+</div><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/2vH5iPaaH28" rel="noopener noreferrer" target="_blank">Watch Flaw 5 demonstration ↗</a></div></article>
 <!-- FLAW 6 -->
 <article class="detail-card" id="flaw-db"><div class="detail-heading">
 <span>06</span>
@@ -733,31 +745,35 @@ ResultSet rs = ps.executeQuery();</code></pre>
 </div></article>
 </div>
 </section>
-<!-- ================= PROJECT RESOURCES ================= -->
-<section class="section soft-section" id="project-resources">
-<div class="section-heading">
-<p class="eyebrow">06 / PROJECT RESOURCES</p>
-<h2>Source code and security audit.</h2>
-<p>Access the project repository and review the Static Application Security Testing results.</p>
-</div>
 <div class="repo-panel">
 <div>
 <p class="eyebrow">PROJECT SOURCE CODE</p>
 <h3>Explore our GitHub repository.</h3>
-<p>View the vulnerable application, secured application, database files and project documentation.</p>
+<p>
+            View the project's source code and security implementation.
+          </p>
 </div>
-<a class="btn secondary" href="https://github.com/a212562/EduCampus-Secure-Programming" rel="noopener noreferrer" target="_blank">Open GitHub ↗</a>
+<a class="btn secondary" href="https://github.com/a212562/EduCampus-Secure-Programming" rel="noopener" target="_blank">
+          Open GitHub ↗
+        </a>
 </div>
 <div class="resource-grid">
 <article class="resource-card">
 <h3>Repository Structure</h3>
-<p>The repository contains the vulnerable-app and secure-app implementations, database resources, exploit scripts and project documentation.</p>
-<a href="https://github.com/a212562/EduCampus-Secure-Programming" rel="noopener noreferrer" target="_blank">View Repository Structure ↗</a>
+<p>
+            Include a screenshot or explanation of the vulnerable
+            application, secure application, database and test files.
+          </p>
 </article>
 <article class="resource-card">
 <h3>SAST Report</h3>
-<p>Semgrep Community Edition identified 7 findings in the vulnerable application and 2 findings in the secured application. The remaining CRLF log injection findings require manual verification.</p>
-<p class="code-note">Refer to Section 3.0 of the project report for the full SAST methodology, findings and comparative analysis.</p>
+<p>
+            Include the group's final Static Application Security
+            Testing report.
+          </p>
+<a class="placeholder-link" href="#">
+            Add SAST report link
+          </a>
 </article>
 </div>
 </section>
@@ -821,7 +837,7 @@ ResultSet rs = ps.executeQuery();</code></pre>
 
 <!-- ================= CONCLUSION ================= -->
 <section class="section conclusion" id="references">
-<p class="eyebrow">08 / CONCLUSION &amp; REFERENCES</p>
+<p class="eyebrow">09 / CONCLUSION &amp; REFERENCES</p>
 <h2>
         Security is part of every stage of development.
       </h2>
