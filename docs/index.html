@@ -381,9 +381,6 @@
             injected scripts to execute.
           </p>
 <a href="#flaw-xss">View details ↗</a>
-<a href="https://youtu.be/bKaGVPREVtg?si=veabBNxHsS03DO3D" 
-   target="_blank"
-   rel="noopener noreferrer">Watch Demo ▶</a>
 </article>
 <article class="flaw-card" data-owner="auni">
 <div class="flaw-top">
@@ -398,9 +395,6 @@
             or remain active for too long.
           </p>
 <a href="#flaw-session">View details ↗</a>
-<a href="https://youtu.be/cpyUAX5p61g?si=z0arsMS6Yp5LobkY" 
-   target="_blank"
-   rel="noopener noreferrer">Watch Demo ▶</a>
 </article>
 <article class="flaw-card" data-owner="zahirah">
 <div class="flaw-top">
@@ -414,9 +408,6 @@
             paths may expose unintended file locations.
           </p>
 <a href="#flaw-upload">View details ↗</a>
-<a href="https://youtu.be/IhO5wBVcKRQ?si=SAmFFyDjDm49_BzN" 
-   target="_blank"
-   rel="noopener noreferrer">Watch Demo ▶</a>
 </article>
 <article class="flaw-card" data-owner="zahirah">
 <div class="flaw-top">
@@ -430,9 +421,6 @@
             may disclose implementation information.
           </p>
 <a href="#flaw-errors">View details ↗</a>
-<a href="https://youtu.be/VqxlT8GuRZw?si=I19Et1hFKu4d9-Q7" 
-   target="_blank"
-   rel="noopener noreferrer">Watch Demo ▶</a>        
 </article>
 <article class="flaw-card" data-owner="athierah">
 <div class="flaw-top">
@@ -503,7 +491,7 @@ out.println("&lt;p&gt;&lt;b&gt;" + safeAuthor + "&lt;/b&gt;&lt;/p&gt;");
 out.println("&lt;p&gt;" + safeContent + "&lt;/p&gt;");</code></pre>
 <p class="code-note">HTML output encoding ensures submitted scripts are displayed as text rather than executed.</p>
 </div>
-</div></article>
+</div><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/bKaGVPREVtg?si=veabBNxHsS03DO3D" rel="noopener noreferrer" target="_blank">Watch Flaw 1 demonstration ↗</a></div></article>
 <!-- FLAW 2: AUNI -->
 <article class="detail-card" id="flaw-session"><div class="detail-heading">
 <span>02</span>
@@ -615,7 +603,7 @@ filePart.write(SECURE_UPLOAD_DIR + File.separator + safeFileName);</code></pre>
                 UUID renaming, and externalized storage outside Tomcat.
               </p>
 </div>
-</div></article>
+</div><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/IhO5wBVcKRQ?si=SAmFFyDjDm49_BzN" rel="noopener noreferrer" target="_blank">Watch Flaw 3 demonstration ↗</a></div></article>
 <!-- FLAW 4: ZAHIRAH -->
 <article class="detail-card" id="flaw-errors"><div class="detail-heading">
 <span>04</span>
@@ -668,7 +656,7 @@ response.sendError(500, "An internal error occurred.");</code></pre>
 </div><h4>CUSTOM ERROR PAGE CONFIGURATION · WEB.XML</h4><pre><code>&lt;error-page&gt;
     &lt;error-code&gt;500&lt;/error-code&gt;
     &lt;location&gt;/error-500.html&lt;/location&gt;
-&lt;/error-page&gt;</code></pre></article>
+&lt;/error-page&gt;</code></pre><div class="evidence video-link"><strong>Video demonstration</strong><a href="https://youtu.be/VqxlT8GuRZw?si=I19Et1hFKu4d9-Q7" rel="noopener noreferrer" target="_blank">Watch Flaw 4 demonstration ↗</a></div></article>
 <!-- FLAW 5 -->
 <article class="detail-card" id="flaw-sqli"><div class="detail-heading">
 <span>05</span>
