@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 <html lang="en">
@@ -42,8 +41,8 @@
 <a href="#team">Our Team</a>
 <a href="#analysis">Analysis</a>
 <a href="#vulnerabilities">Vulnerabilities</a>
-<a href="#testing">Testing</a>
-<a href="#team">Team &amp; Reflections</a>
+<a href="#project-resources">Project Resources</a>
+<a href="#resources">Learning Resources</a>
 </nav>
 </header>
 <main>
@@ -746,50 +745,34 @@ ResultSet rs = ps.executeQuery();</code></pre>
 </div></article>
 </div>
 </section>
+<!-- ================= PROJECT RESOURCES ================= -->
+<section class="section soft-section" id="project-resources">
+<div class="section-heading">
+<p class="eyebrow">06 / PROJECT RESOURCES</p>
+<h2>Source code and security audit.</h2>
+<p>Access the project repository and review the Static Application Security Testing results.</p>
+</div>
 <div class="repo-panel">
-
-<!-- PROJECT SOURCE CODE & SAST REPORT -->
-<section class="section" id="project-resources">
-  <div class="repo-panel">
-    <div>
-      <p class="eyebrow">PROJECT SOURCE CODE</p>
-      <h3>Explore our GitHub repository.</h3>
-      <p>View the project's source code and security implementation.</p>
-    </div>
-    <a class="btn secondary"
-       href="https://github.com/a212562/EduCampus-Secure-Programming"
-       target="_blank" rel="noopener">
-      Open GitHub ↗
-    </a>
-  </div>
-
-  <div class="resource-grid">
-    <article class="resource-card">
-      <h3>Repository Structure</h3>
-      <p>
-        Explore the vulnerable application, secure application,
-        database and exploit scripts in our GitHub repository.
-      </p>
-      <a href="https://github.com/a212562/EduCampus-Secure-Programming"
-         target="_blank" rel="noopener">
-        View Repository ↗
-      </a>
-    </article>
-
-    <article class="resource-card">
-      <h3>SAST Report</h3>
-      <p>
-        View the Static Application Security Testing report
-        comparing the vulnerable and secured applications.
-      </p>
-      <a href="YOUR_SAST_REPORT_LINK"
-         target="_blank" rel="noopener">
-        View SAST Report ↗
-      </a>
-    </article>
-  </div>
+<div>
+<p class="eyebrow">PROJECT SOURCE CODE</p>
+<h3>Explore our GitHub repository.</h3>
+<p>View the vulnerable application, secured application, database files and project documentation.</p>
+</div>
+<a class="btn secondary" href="https://github.com/a212562/EduCampus-Secure-Programming" rel="noopener noreferrer" target="_blank">Open GitHub ↗</a>
+</div>
+<div class="resource-grid">
+<article class="resource-card">
+<h3>Repository Structure</h3>
+<p>The repository contains the vulnerable-app and secure-app implementations, database resources, exploit scripts and project documentation.</p>
+<a href="https://github.com/a212562/EduCampus-Secure-Programming" rel="noopener noreferrer" target="_blank">View Repository Structure ↗</a>
+</article>
+<article class="resource-card">
+<h3>SAST Report</h3>
+<p>Semgrep Community Edition identified 7 findings in the vulnerable application and 2 findings in the secured application. The remaining CRLF log injection findings require manual verification.</p>
+<p class="code-note">Refer to Section 3.0 of the project report for the full SAST methodology, findings and comparative analysis.</p>
+</article>
+</div>
 </section>
-
 <!-- ================= LEARNING RESOURCES ================= -->
 <section class="section" id="resources">
 <div class="section-heading">
@@ -850,7 +833,7 @@ ResultSet rs = ps.executeQuery();</code></pre>
 
 <!-- ================= CONCLUSION ================= -->
 <section class="section conclusion" id="references">
-<p class="eyebrow">09 / CONCLUSION &amp; REFERENCES</p>
+<p class="eyebrow">08 / CONCLUSION &amp; REFERENCES</p>
 <h2>
         Security is part of every stage of development.
       </h2>
